@@ -1,0 +1,1154 @@
+{
+  "conference": {
+    "name": "DevCon 2027",
+    "city": "Berlin",
+    "venue": "Lakeside Hall",
+    "timeZone": "Europe/Berlin",
+    "startsOn": "2027-06-08",
+    "endsOn": "2027-06-10",
+    "cfpOpensAt": "2026-09-01T00:00",
+    "cfpClosesAt": "2027-02-15T23:59"
+  },
+  "speakers": [
+    {
+      "name": "Maren Albrecht",
+      "email": "maren-albrecht@example.com",
+      "jobTitle": "Staff Engineer",
+      "company": "Northwind",
+      "bio": "Maren runs the platform team at Northwind and has shipped Spring apps since Boot 1.0.",
+      "githubUsername": "maren-albrecht",
+      "avatarUrl": "/images/speakers/maren-albrecht.jpg"
+    },
+    {
+      "name": "Tomás Ferreira",
+      "email": "tomas-ferreira@example.com",
+      "jobTitle": "Java Champion",
+      "company": "Quarkline",
+      "bio": "Tomás works on JVM performance and writes about what the JIT does to your code.",
+      "githubUsername": "tomas-ferreira",
+      "avatarUrl": "/images/speakers/tomas-ferreira.jpg"
+    },
+    {
+      "name": "Priya Raman",
+      "email": "priya-raman@example.com",
+      "jobTitle": "AI Platform Lead",
+      "company": "Helio Health",
+      "bio": "Priya builds the AI platform at Helio Health, where every model call needs an audit trail.",
+      "githubUsername": "priya-raman",
+      "avatarUrl": "/images/speakers/priya-raman.jpg"
+    },
+    {
+      "name": "Jonas de Vries",
+      "email": "jonas-devries@example.com",
+      "jobTitle": "Principal Engineer",
+      "company": "Brightpath",
+      "bio": "Jonas has taught Spring to more than a thousand developers.",
+      "githubUsername": "jonas-devries",
+      "avatarUrl": "/images/speakers/jonas-devries.jpg"
+    },
+    {
+      "name": "Aiko Tanaka",
+      "email": "aiko-tanaka@example.com",
+      "jobTitle": "Developer Advocate",
+      "company": "Kestrel Cloud",
+      "bio": "Aiko helps Java teams add AI features without rewriting their apps.",
+      "githubUsername": "aiko-tanaka",
+      "avatarUrl": "/images/speakers/aiko-tanaka.jpg"
+    },
+    {
+      "name": "Sofia Marin",
+      "email": "sofia-marin@example.com",
+      "jobTitle": "Tech Lead",
+      "company": "Ledgerly",
+      "bio": "Sofia leads a payments team that moved its whole domain model to records.",
+      "githubUsername": "sofia-marin",
+      "avatarUrl": "/images/speakers/sofia-marin.jpg"
+    },
+    {
+      "name": "Kwame Mensah",
+      "email": "kwame-mensah@example.com",
+      "jobTitle": "SRE Manager",
+      "company": "Fjord Pay",
+      "bio": "Kwame keeps Fjord Pay up and has opinions about dashboards.",
+      "githubUsername": "kwame-mensah",
+      "avatarUrl": "/images/speakers/kwame-mensah.jpg"
+    },
+    {
+      "name": "Lena Kowalski",
+      "email": "lena-kowalski@example.com",
+      "jobTitle": "ML Engineer",
+      "company": "Tidebase",
+      "bio": "Lena writes the tests that keep Tidebase's LLM features honest.",
+      "githubUsername": "lena-kowalski",
+      "avatarUrl": "/images/speakers/lena-kowalski.jpg"
+    },
+    {
+      "name": "Daniel Okafor",
+      "email": "daniel-okafor@example.com",
+      "jobTitle": "Security Engineer",
+      "company": "Northwind",
+      "bio": "Daniel has migrated more security configs than he would like to admit.",
+      "githubUsername": "daniel-okafor",
+      "avatarUrl": "/images/speakers/daniel-okafor.jpg"
+    },
+    {
+      "name": "Inês Carvalho",
+      "email": "ines-carvalho@example.com",
+      "jobTitle": "Software Architect",
+      "company": "Ledgerly",
+      "bio": "Inês splits big apps into modules before anyone reaches for microservices.",
+      "githubUsername": "ines-carvalho",
+      "avatarUrl": "/images/speakers/ines-carvalho.jpg"
+    },
+    {
+      "name": "Ravi Iyer",
+      "email": "ravi-iyer@example.com",
+      "jobTitle": "Performance Engineer",
+      "company": "Quarkline",
+      "bio": "Ravi measures startup time for a living.",
+      "githubUsername": "ravi-iyer",
+      "avatarUrl": "/images/speakers/ravi-iyer.jpg"
+    },
+    {
+      "name": "Hannah Berg",
+      "email": "hannah-berg@example.com",
+      "jobTitle": "Staff Engineer",
+      "company": "Tidebase",
+      "bio": "Hannah reads every JDK release note so you do not have to.",
+      "githubUsername": "hannah-berg",
+      "avatarUrl": "/images/speakers/hannah-berg.jpg"
+    },
+    {
+      "name": "Mateo Rossi",
+      "email": "mateo-rossi@example.com",
+      "jobTitle": "Independent Consultant",
+      "bio": "Mateo helps teams get off JPA when it stops helping them.",
+      "githubUsername": "mateo-rossi",
+      "avatarUrl": "/images/speakers/mateo-rossi.jpg"
+    },
+    {
+      "name": "Yuki Sato",
+      "email": "yuki-sato@example.com",
+      "jobTitle": "Engineering Manager",
+      "company": "Helio Health",
+      "bio": "Yuki manages the team that owns Helio Health's oldest Java service.",
+      "githubUsername": "yuki-sato",
+      "avatarUrl": "/images/speakers/yuki-sato.jpg"
+    },
+    {
+      "name": "Emma Lindqvist",
+      "email": "emma-lindqvist@example.com",
+      "jobTitle": "Data Engineer",
+      "company": "Fjord Pay",
+      "bio": "Emma builds the pipelines behind Fjord Pay's support assistant.",
+      "githubUsername": "emma-lindqvist",
+      "avatarUrl": "/images/speakers/emma-lindqvist.jpg"
+    },
+    {
+      "name": "Noah Becker",
+      "email": "noah-becker@example.com",
+      "jobTitle": "Backend Engineer",
+      "company": "Kestrel Cloud",
+      "bio": "Noah likes event logs more than most people do.",
+      "githubUsername": "noah-becker",
+      "avatarUrl": "/images/speakers/noah-becker.jpg"
+    },
+    {
+      "name": "Nate Schutta",
+      "email": "ntschutta@example.com",
+      "jobTitle": "Software Architect & Author",
+      "company": null,
+      "bio": "Nate Schutta is a software architect, Java Champion, and co-author of Fundamentals of Software Engineering. His work focuses on architecture, developer happiness, and building usable applications.",
+      "githubUsername": "ntschutta",
+      "avatarUrl": "/images/speakers/ntschutta-portrait.jpg"
+    },
+    {
+      "name": "Dan Vega",
+      "email": "danvega@example.com",
+      "jobTitle": "Spring Developer Advocate & Author",
+      "company": null,
+      "bio": "Dan Vega is a developer advocate, educator, and co-author of Fundamentals of Software Engineering. Based in Cleveland, he shares practical lessons on Java, Spring, and building software with AI.",
+      "githubUsername": "danvega",
+      "avatarUrl": "/images/speakers/dan-vega.jpg"
+    },
+    {
+      "name": "Olu Adeyemi",
+      "email": "olu-adeyemi@example.com",
+      "jobTitle": "Platform Engineer",
+      "company": "Brightpath",
+      "bio": "Olu runs the internal platform at Brightpath and turned on null checks for 40 services.",
+      "githubUsername": "olu-adeyemi",
+      "avatarUrl": "/images/speakers/olu-adeyemi.jpg"
+    },
+    {
+      "name": "Marta Nowak",
+      "email": "marta-nowak@example.com",
+      "jobTitle": "Principal Developer",
+      "company": "Ledgerly",
+      "bio": "Marta designs the public APIs at Ledgerly and has retired three API versions without a single angry email.",
+      "githubUsername": "marta-nowak",
+      "avatarUrl": "/images/speakers/marta-nowak.jpg"
+    },
+    {
+      "name": "Diego Alvarez",
+      "email": "diego-alvarez@example.com",
+      "jobTitle": "Staff Engineer",
+      "company": "Kestrel Cloud",
+      "bio": "Diego chases latency for a living and keeps a profiler open at all times.",
+      "githubUsername": "diego-alvarez",
+      "avatarUrl": "/images/speakers/diego-alvarez.jpg"
+    },
+    {
+      "name": "Freya Nilsen",
+      "email": "freya-nilsen@example.com",
+      "jobTitle": "Developer Advocate",
+      "company": "Tidebase",
+      "bio": "Freya helps Java teams build AI features that call the code they already have.",
+      "githubUsername": "freya-nilsen",
+      "avatarUrl": "/images/speakers/freya-nilsen.jpg"
+    },
+    {
+      "name": "Samir Haddad",
+      "email": "samir-haddad@example.com",
+      "jobTitle": "Security Architect",
+      "company": "Fjord Pay",
+      "bio": "Samir reviews every login page at Fjord Pay and likes secure defaults.",
+      "githubUsername": "samir-haddad",
+      "avatarUrl": "/images/speakers/samir-haddad.jpg"
+    },
+    {
+      "name": "Chris DeMars",
+      "email": "chris-demars@example.com",
+      "jobTitle": "Senior Developer Advocate",
+      "company": "TuxCare",
+      "bio": "Chris DeMars is a Detroit-based developer advocate with more than two decades in technology. He speaks internationally about accessible web experiences, CSS, feature flags, and software security. Away from the keyboard, he enjoys fishing, paintball, and investigating the paranormal.",
+      "githubUsername": "chrisdemars",
+      "avatarUrl": "/images/speakers/chris-demars.jpg"
+    },
+    {
+      "name": "DaShaun Carter",
+      "email": "dashaun@example.com",
+      "jobTitle": "Spring Developer Advocate",
+      "company": "Broadcom",
+      "bio": "DaShaun Carter helps teams build, run, and maintain Spring applications at Broadcom. His work explores continuous modernization and practical ways to keep software current. Outside of technology, he is a father of four, volunteer, and Raspberry Pi enthusiast.",
+      "githubUsername": "dashaun",
+      "avatarUrl": "/images/speakers/dashaun-carter.png"
+    },
+    {
+      "name": "Josh Long",
+      "email": "joshlong@example.com",
+      "jobTitle": "Spring Developer Advocate",
+      "company": "Broadcom",
+      "bio": "Josh Long has advocated for Spring developers since 2010. A Java Champion, author, and open-source contributor, he shares practical ways to build applications across the Spring ecosystem. He creates the Spring Tips video series and hosts A Bootiful Podcast.",
+      "githubUsername": "joshlong",
+      "avatarUrl": "/images/speakers/josh-long.jpg"
+    },
+    {
+      "name": "Paul Bakker",
+      "email": "paulbakker@example.com",
+      "jobTitle": "Staff Software Engineer",
+      "company": "Netflix",
+      "bio": "Paul Bakker works on the Java Platform team at Netflix, improving the frameworks and tools used across its services. He helped create the DGS GraphQL framework, is a Java Champion, and has co-authored two books on Java modularity.",
+      "githubUsername": "paulbakker",
+      "avatarUrl": "/images/speakers/paul-bakker.png"
+    },
+    {
+      "name": "Craig Walls",
+      "email": "habuma@example.com",
+      "jobTitle": "Principal Engineer & Author",
+      "company": "Broadcom",
+      "bio": "Craig Walls is a Principal Engineer at Broadcom, a Java Champion, and the author of Spring in Action and Spring AI in Action. He teaches developers how to build applications with Spring and brings a practical approach to integrating generative AI into Java applications.",
+      "githubUsername": "habuma",
+      "avatarUrl": "/images/speakers/craig-walls.jpg"
+    },
+    {
+      "name": "Daniel Garnier-Moiroux",
+      "email": "daniel-garnier-moiroux@example.com",
+      "jobTitle": "Spring Software Engineer",
+      "company": "Broadcom",
+      "bio": "Daniel Garnier-Moiroux is a software engineer on the Spring team at Broadcom. He works on Spring Security and single sign-on, and contributes to Spring AI and the Java SDK for Model Context Protocol. His talks make application security approachable through practical examples.",
+      "githubUsername": "Kehrlann",
+      "avatarUrl": "/images/speakers/daniel-garnier-moiroux.jpg"
+    },
+    {
+      "name": "Chris Judd",
+      "email": "cjudd@example.com",
+      "jobTitle": "Head of App/Dev",
+      "company": "Intelliguard",
+      "bio": "Chris Judd is a Java Champion, author, and leader of the Central Ohio Java Users Group. He leads application development at Intelliguard and has extensive experience building enterprise software across industries. He enjoys mentoring developers and sharing practical approaches to Java, architecture, and observability.",
+      "githubUsername": "cjudd",
+      "avatarUrl": "/images/speakers/chris-judd.jpg"
+    },
+    {
+      "name": "Venkat Subramaniam",
+      "email": "venkats@example.com",
+      "jobTitle": "Founder & Author",
+      "company": "Agile Developer, Inc.",
+      "bio": "Dr. Venkat Subramaniam is the founder of Agile Developer, Inc., an author, and an instructional professor at the University of Houston. He has trained and mentored thousands of developers worldwide and created the dev2next conference. His teaching focuses on practical software design and effective development practices.",
+      "githubUsername": "venkats",
+      "avatarUrl": "/images/speakers/venkat-subramaniam.png"
+    },
+    {
+      "name": "Spencer Gibb",
+      "email": "spencergibb@example.com",
+      "jobTitle": "Spring Cloud Co-founder & Lead",
+      "company": "Broadcom",
+      "bio": "Spencer Gibb co-founded and leads the Spring Cloud Core projects at Broadcom. His work focuses on distributed systems, web services, and making application development simpler. He brings experience across e-commerce, public-sector systems, and business intelligence platforms.",
+      "githubUsername": "spencergibb",
+      "avatarUrl": "/images/speakers/spencer-gibb.jpg"
+    },
+    {
+      "name": "Cora Iberkleid",
+      "email": "ciberkleid@example.com",
+      "jobTitle": "Developer Advocate",
+      "company": "Broadcom",
+      "bio": "Cora Iberkleid helps developers build and modernize enterprise applications with Spring, Kubernetes, and cloud-native practices. A developer advocate at Tanzu by Broadcom, she brings experience from solutions engineering at Pivotal and VMware and professional services at Sun Microsystems and Oracle. Her work connects practical application development with the organizational challenges teams face.",
+      "githubUsername": "ciberkleid",
+      "avatarUrl": "/images/speakers/cora-iberkleid.jpg"
+    },
+    {
+      "name": "Alina Yurenko",
+      "email": "alina-yur@example.com",
+      "jobTitle": "Developer Advocate, GraalVM",
+      "company": "Oracle",
+      "bio": "Alina Yurenko is a developer advocate for GraalVM at Oracle. She enjoys exploring compilers, open source, and both programming and natural languages, and shares practical ways to get more from GraalVM and native Java applications.",
+      "githubUsername": "alina-yur",
+      "avatarUrl": "/images/speakers/alina-yurenko.jpg"
+    },
+    {
+      "name": "James Ward",
+      "email": "jamesward@example.com",
+      "jobTitle": "Developer Advocate",
+      "company": "AWS",
+      "bio": "James Ward is a developer advocate at AWS and has been building software professionally since 1997. He helps developers put new ideas into practice, with interests spanning functional programming, Java, and AI. He combines a love of strong types and pure functions with a pragmatic approach to shipping useful software.",
+      "githubUsername": "jamesward",
+      "avatarUrl": "/images/speakers/james-ward.jpg"
+    }
+  ],
+  "talks": [
+    {
+      "speaker": "maren-albrecht",
+      "title": "Testing Spring Boot 4 apps with Testcontainers",
+      "description": "Real databases in every test, without slow builds. The setup we use across twelve services.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "SUBMITTED",
+      "submittedAt": "2026-09-16T20:15"
+    },
+    {
+      "speaker": "maren-albrecht",
+      "title": "Keynote: Spring Boot 4 in production",
+      "description": "What a year of running Spring Boot 4 at Northwind taught us, and what we would do differently.",
+      "level": "INTERMEDIATE",
+      "format": "KEYNOTE",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-01T09:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "16:15",
+        "ends": "17:00"
+      }
+    },
+    {
+      "speaker": "tomas-ferreira",
+      "title": "Garbage collectors explained with one app",
+      "description": "One app, four collectors, and the graphs that show when each one wins.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-14T14:20",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-10",
+        "starts": "10:00",
+        "ends": "10:45"
+      }
+    },
+    {
+      "speaker": "tomas-ferreira",
+      "title": "Virtual threads, two years later",
+      "description": "What changed after moving 40 endpoints off a thread pool, and the two places it got slower.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-05T13:40",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-09",
+        "starts": "10:00",
+        "ends": "10:45"
+      }
+    },
+    {
+      "speaker": "priya-raman",
+      "title": "Structured output with Spring AI",
+      "description": "Turn model answers into Java records you can trust, and handle the times the model says no.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-09T10:45"
+    },
+    {
+      "speaker": "priya-raman",
+      "title": "Build your first agent with Spring AI",
+      "description": "Tools, memory, and structured output. You leave with an agent that answers questions about your own data.",
+      "level": "INTERMEDIATE",
+      "format": "WORKSHOP",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-04T15:00",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-08",
+        "starts": "09:00",
+        "ends": "17:00"
+      }
+    },
+    {
+      "speaker": "jonas-devries",
+      "title": "What's actually new in Spring Boot 4",
+      "description": "Modular starters, API versioning, null safety, and the small changes that break your build.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-05T09:15"
+    },
+    {
+      "speaker": "jonas-devries",
+      "title": "Hands-on Spring Boot 4: from start.spring.io to production",
+      "description": "A full day of building one app, step by step, with every Spring Boot 4 feature you need on the job.",
+      "level": "BEGINNER",
+      "format": "WORKSHOP",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-03T10:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-08",
+        "starts": "09:00",
+        "ends": "17:00"
+      }
+    },
+    {
+      "speaker": "aiko-tanaka",
+      "title": "Exposing your Spring app as an MCP server",
+      "description": "Let AI assistants call your existing services, safely, with a few annotations.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-12T10:10"
+    },
+    {
+      "speaker": "aiko-tanaka",
+      "title": "Retrieval-augmented generation without the hype",
+      "description": "A plain walk through RAG with Spring AI and Postgres. No vector database required.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-06T16:20",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-09",
+        "starts": "10:00",
+        "ends": "10:45"
+      }
+    },
+    {
+      "speaker": "sofia-marin",
+      "title": "Pattern matching puzzlers",
+      "description": "Five switch expressions. Guess what they print.",
+      "level": "INTERMEDIATE",
+      "format": "LIGHTNING",
+      "track": "JAVA",
+      "status": "SUBMITTED",
+      "submittedAt": "2026-09-17T12:00"
+    },
+    {
+      "speaker": "sofia-marin",
+      "title": "Records, sealed types and pattern matching in real code",
+      "description": "How a payments domain got smaller and safer with modern Java, and where it fought back.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-07T08:50"
+    },
+    {
+      "speaker": "kwame-mensah",
+      "title": "Observability in Spring Boot 4 with Micrometer",
+      "description": "Traces, metrics, and logs that line up, so you find the slow request before your users do.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-07T12:10"
+    },
+    {
+      "speaker": "lena-kowalski",
+      "title": "Prompt injection for Java developers",
+      "description": "How attackers talk to your model through your users, and the checks that stop them.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-15T10:30",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-10",
+        "starts": "10:00",
+        "ends": "10:45"
+      }
+    },
+    {
+      "speaker": "lena-kowalski",
+      "title": "Testing code that calls an LLM",
+      "description": "Fakes, recorded answers, and evaluations. How to keep a test suite fast when the model is slow.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-08T17:05",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-09",
+        "starts": "11:15",
+        "ends": "12:00"
+      }
+    },
+    {
+      "speaker": "daniel-okafor",
+      "title": "Declarative HTTP clients in Spring Boot 4",
+      "description": "HTTP interface clients from first call to retries, timeouts, and tests.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-14T11:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "10:00",
+        "ends": "10:45"
+      }
+    },
+    {
+      "speaker": "daniel-okafor",
+      "title": "Migrating to Spring Security 7",
+      "description": "The deprecations, the new defaults, and a checklist that got four apps upgraded in a week.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-09T14:30"
+    },
+    {
+      "speaker": "ines-carvalho",
+      "title": "Modular monoliths with Spring Modulith",
+      "description": "Keep one deployable, get clear boundaries, and let the tests tell you when a module leaks.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-10T11:25",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "14:15",
+        "ends": "15:00"
+      }
+    },
+    {
+      "speaker": "ravi-iyer",
+      "title": "Native images: startup versus throughput",
+      "description": "Real numbers from three services, and why the fastest start was not the best choice.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-11T15:50"
+    },
+    {
+      "speaker": "ravi-iyer",
+      "title": "Java performance lab: profiling with JFR",
+      "description": "Bring a laptop and a slow app. We record, read, and fix real flight recordings together.",
+      "level": "ADVANCED",
+      "format": "WORKSHOP",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-04T11:30",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-08",
+        "starts": "09:00",
+        "ends": "17:00"
+      }
+    },
+    {
+      "speaker": "hannah-berg",
+      "title": "Four lightning talks: JDK 25 features you missed",
+      "description": "Four speakers, ten minutes each, one JDK feature each.",
+      "level": "BEGINNER",
+      "format": "LIGHTNING",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-10T09:00",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-09",
+        "starts": "13:15",
+        "ends": "14:00"
+      },
+      "coSpeakers": [
+        "noah-becker"
+      ]
+    },
+    {
+      "speaker": "mateo-rossi",
+      "title": "Spring Data JDBC without the magic",
+      "description": "Aggregates, records, and SQL you can read. What you give up when you leave JPA, and what you get back.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-12T13:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "09:00",
+        "ends": "09:45"
+      }
+    },
+    {
+      "speaker": "yuki-sato",
+      "title": "Closing keynote: the next ten years of Java at work",
+      "description": "What the teams at this conference will build next, and the skills that will matter.",
+      "level": "INTERMEDIATE",
+      "format": "KEYNOTE",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-01T09:30",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "16:15",
+        "ends": "17:00"
+      }
+    },
+    {
+      "speaker": "yuki-sato",
+      "title": "The Java module system, for people who avoided it",
+      "description": "Why our oldest service finally got a module-info.java, and what broke on the way.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-13T09:40",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-10",
+        "starts": "09:00",
+        "ends": "09:45"
+      }
+    },
+    {
+      "speaker": "emma-lindqvist",
+      "title": "Evaluating RAG answers in CI",
+      "description": "A test suite that scores answers on every pull request, and the day it caught a bad prompt.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-13T16:15",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-10",
+        "starts": "09:00",
+        "ends": "09:45"
+      }
+    },
+    {
+      "speaker": "noah-becker",
+      "title": "Kotlin for Java teams",
+      "description": "A gentle first look at Kotlin for teams that live in Java.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "REJECTED",
+      "submittedAt": "2026-09-02T08:00"
+    },
+    {
+      "speaker": "noah-becker",
+      "title": "Event sourcing with Spring Data JDBC",
+      "description": "Store every change as an event with nothing but Postgres and Spring Data JDBC.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "SUBMITTED",
+      "submittedAt": "2026-09-18T18:30"
+    },
+    {
+      "speaker": "ntschutta",
+      "coSpeakers": [
+        "danvega"
+      ],
+      "title": "Fundamentals of Software Engineering in the age of AI",
+      "description": "AI can help us write code faster. Building software that lasts still takes engineering judgment. Join Nate Schutta and Dan Vega, co-authors of Fundamentals of Software Engineering, for a practical look at the skills that matter as our tools evolve: clear design, useful tests, maintainable systems, and thoughtful trade-offs. Explore where AI can help, how to evaluate its output, and why understanding the fundamentals makes us better collaborators with both people and machines.",
+      "level": "BEGINNER",
+      "format": "KEYNOTE",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-01T09:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "09:00",
+        "ends": "09:45"
+      }
+    },
+    {
+      "speaker": "olu-adeyemi",
+      "title": "Null safety you can compile: JSpecify in Spring Boot 4",
+      "description": "Mark packages @NullMarked, add NullAway to the build, and let the compiler find the null bugs before your users do.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-18T10:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "15:30",
+        "ends": "16:15"
+      }
+    },
+    {
+      "speaker": "chrisdemars",
+      "title": "Patching and Security in the AI Era",
+      "description": "AI coding assistants can speed up development while quietly introducing outdated dependencies and insecure container images. Explore the security risks of generated code, the importance of checking software support lifecycles, and practical approaches to keeping applications patched. This fictional VegaCon session is inspired by Chris DeMars's RedMonk conversation about AI-assisted development and software security.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-18T11:30",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-09",
+        "starts": "15:30",
+        "ends": "16:15"
+      }
+    },
+    {
+      "speaker": "freya-nilsen",
+      "title": "Spring AI tool calling with the services you already have",
+      "description": "Let a model call your existing Spring beans, safely, and see what it asks for.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-18T14:00",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-09",
+        "starts": "15:30",
+        "ends": "16:15"
+      }
+    },
+    {
+      "speaker": "marta-nowak",
+      "title": "API versioning in Spring Framework 7",
+      "description": "Version by header or by path, keep old mobile apps working, and tell clients when an old version goes away.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-19T09:30",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "11:15",
+        "ends": "12:00"
+      }
+    },
+    {
+      "speaker": "diego-alvarez",
+      "title": "Profiling Java apps without guessing",
+      "description": "Async-profiler, JFR, and a checklist for finding the slow part on the first try.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-19T10:15"
+    },
+    {
+      "speaker": "samir-haddad",
+      "title": "Guardrails for LLM features in Java",
+      "description": "Input checks, output checks, and the logs you need when a model says something it shouldn't.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-19T13:45"
+    },
+    {
+      "speaker": "kwame-mensah",
+      "title": "Testing Spring Boot 4 apps with MockMvcTester",
+      "description": "AssertJ-style web tests that read like the page you're checking, from status codes to JSON paths.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-19T15:20",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "13:00",
+        "ends": "13:45"
+      }
+    },
+    {
+      "speaker": "sofia-marin",
+      "title": "Java 27 for busy developers",
+      "description": "The JDK 27 features worth knowing, and which ones you can ignore for now.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-20T09:00",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-10",
+        "starts": "13:00",
+        "ends": "13:45"
+      }
+    },
+    {
+      "speaker": "hannah-berg",
+      "title": "Lightning talks: tools we can't work without",
+      "description": "Five speakers, ten minutes each, one tool each.",
+      "level": "BEGINNER",
+      "format": "LIGHTNING",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-20T10:30",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-10",
+        "starts": "13:00",
+        "ends": "13:45"
+      }
+    },
+    {
+      "speaker": "samir-haddad",
+      "title": "Securing a Spring Boot 4 app, one rule at a time",
+      "description": "Start with everything locked, open up the public pages, and give each role only what it needs.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-20T11:15",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "14:00",
+        "ends": "14:45"
+      }
+    },
+    {
+      "speaker": "ines-carvalho",
+      "title": "Data-oriented programming in Java",
+      "description": "Records, sealed interfaces, and pattern matching as a way to design, not just syntax.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-20T13:00"
+    },
+    {
+      "speaker": "emma-lindqvist",
+      "title": "Choosing an embedding model for RAG",
+      "description": "Three models, one support dataset, and the numbers that decided it.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-20T15:40",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-10",
+        "starts": "14:00",
+        "ends": "14:45"
+      }
+    },
+    {
+      "speaker": "mateo-rossi",
+      "title": "Docker Compose and Testcontainers for local development",
+      "description": "One compose.yaml for your laptop, Testcontainers for your tests, and no more \"works on my machine\".",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-21T09:10"
+    },
+    {
+      "speaker": "diego-alvarez",
+      "title": "Virtual threads and your connection pool",
+      "description": "Why ten thousand virtual threads still wait on ten database connections, and what to do about it.",
+      "level": "ADVANCED",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-21T10:40",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-10",
+        "starts": "15:15",
+        "ends": "16:00"
+      }
+    },
+    {
+      "speaker": "freya-nilsen",
+      "title": "Evaluating AI agents with Spring AI",
+      "description": "Test an agent the way you test a service: fixed inputs, scored outputs, and a CI job that catches regressions.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-21T14:25",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-10",
+        "starts": "15:15",
+        "ends": "16:00"
+      }
+    },
+    {
+      "speaker": "dashaun",
+      "title": "Refactoring the ROI of Software: Continuous Modernization with Tanzu Platform",
+      "description": "Keeping Spring applications current should be an everyday engineering practice. DaShaun Carter shares lessons from teams replacing infrequent, risky upgrades with continuous modernization. Explore how Application Advisor and Tanzu Platform help teams understand aging dependencies, automate upgrade work, and improve security while continuing to deliver features. Leave with a practical approach to making Spring maintenance a sustainable part of your delivery process.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T09:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-10",
+        "starts": "15:15",
+        "ends": "16:00"
+      }
+    },
+    {
+      "speaker": "joshlong",
+      "title": "Bootiful Spring",
+      "description": "Join Josh Long for a tour of what modern Spring makes possible. Explore how Spring Boot 4 connects application development with data, security, APIs, observability, and AI. Discover how the pieces of the Spring ecosystem fit together to help Java teams build useful services and bring them into production. This session draws on Josh’s Bootiful Spring Boot 4 talk and the opportunities it opens for today’s Spring developers.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T09:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "10:00",
+        "ends": "10:45"
+      }
+    },
+    {
+      "speaker": "paulbakker",
+      "title": "How Netflix Uses Java: 2026 Edition",
+      "description": "Explore the Java platform behind Netflix, from Spring Boot services and GraphQL with DGS to gRPC and dependency upgrades across thousands of services. Paul shares lessons from adopting modern JDKs, tuning garbage collection, using virtual threads, and bringing AI capabilities into a large Java ecosystem.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T12:00",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-10",
+        "starts": "14:00",
+        "ends": "14:45"
+      }
+    },
+    {
+      "speaker": "habuma",
+      "title": "Spring AI Recipes: Practical Patterns for Building Intelligent Applications",
+      "description": "Build a practical toolkit for Spring AI applications through focused examples. Craig demonstrates ways to retain conversation context, connect models to application tools, handle structured responses, and coordinate tasks across multiple steps. Learn how these patterns fit together to make AI features easier to maintain and ready for real application needs.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T12:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "13:15",
+        "ends": "14:00"
+      }
+    },
+    {
+      "speaker": "Kehrlann",
+      "title": "New in Spring Security 7: MFA, OAuth2 and more",
+      "description": "Tour Spring Security 7 through practical demonstrations of multi-factor authentication and updated OAuth2 flows, including integrations for AI agents using MCP. Daniel explains the new security defaults, everyday configuration improvements, and Jackson 3 support, then shows what to consider when upgrading an application from Spring Security 6.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T12:00",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-09",
+        "starts": "13:15",
+        "ends": "14:00"
+      }
+    },
+    {
+      "speaker": "cjudd",
+      "title": "Enterprise Observability with Trace Context & OpenTelemetry",
+      "description": "Follow a request as it crosses gateways, services, and other parts of an enterprise application. Chris explains how W3C Trace Context and OpenTelemetry connect those separate signals into a useful view of the whole system. Learn how consistent tracing helps teams investigate production failures, identify performance bottlenecks, and understand what users experience.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T12:30",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-10",
+        "starts": "11:15",
+        "ends": "12:00"
+      }
+    },
+    {
+      "speaker": "venkats",
+      "title": "OOP vs. Data Oriented Programming: Which One to Choose?",
+      "description": "Object-oriented design and polymorphism are powerful tools, but some problems call for a different approach. Venkat works through an example where a class hierarchy becomes awkward and shows how data-oriented programming offers a clearer solution. Learn how to choose between the two styles and combine them thoughtfully in Java applications.",
+      "level": "BEGINNER",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T13:00",
+      "session": {
+        "room": "Main Hall",
+        "day": "2027-06-09",
+        "starts": "11:15",
+        "ends": "12:00"
+      }
+    },
+    {
+      "speaker": "spencergibb",
+      "title": "Weaving Spring Cloud Gateway on Loom",
+      "description": "Explore how Spring Cloud Gateway routes and filters requests, and why it was created to succeed Zuul. Spencer introduces the servlet-based gateway and its use of Java virtual threads, then compares that approach with the original WebFlux implementation. Learn the differences between the two models and how they fit into a Spring application architecture.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "SPRING",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T13:30",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-09",
+        "starts": "11:15",
+        "ends": "12:00"
+      }
+    },
+    {
+      "speaker": "ciberkleid",
+      "title": "Enabling High-Throughput, Low-Latency Inference for Your AI Applications",
+      "description": "Give Spring AI agents access to fast predictions without sending every decision to a large language model. Cora explores running exported ONNX models close to application data, using GemFire as an example. Learn how local inference can support scoring, forecasting, and anomaly detection, while agents call these models as tools and reserve larger models for more complex reasoning.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T14:00",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-10",
+        "starts": "11:15",
+        "ends": "12:00"
+      }
+    },
+    {
+      "speaker": "alina-yur",
+      "title": "What's New and What's Next for GraalVM",
+      "description": "Explore how GraalVM helps Java applications become fast, secure native executables. Alina walks through migration with the Preserve options, machine-learning-based performance optimizations, profiling, and developer tools. The session also looks ahead to Project Crema and Native Image Layers, examining how dynamic class loading and reusable compilation layers could change the way native applications are built.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "JAVA",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T15:00",
+      "session": {
+        "room": "Cuyahoga",
+        "day": "2027-06-09",
+        "starts": "14:15",
+        "ends": "15:00"
+      }
+    },
+    {
+      "speaker": "jamesward",
+      "title": "Deep dive into Model Context Protocol (MCP)",
+      "description": "Connect AI agents to application tools and data using the Model Context Protocol. Through Java examples, James explores MCP features, human-in-the-loop interactions, and the trade-offs between local and remote servers. Learn how hosting and scaling choices shape an MCP architecture as you move from a local experiment to a system other people can use.",
+      "level": "INTERMEDIATE",
+      "format": "TALK",
+      "track": "AI",
+      "status": "ACCEPTED",
+      "submittedAt": "2026-09-24T16:00",
+      "session": {
+        "room": "Erie",
+        "day": "2027-06-09",
+        "starts": "14:15",
+        "ends": "15:00"
+      }
+    }
+  ],
+  "breaks": [
+    {
+      "label": "Lunch · Foyer",
+      "day": "2027-06-08",
+      "starts": "12:30",
+      "ends": "13:30"
+    },
+    {
+      "label": "Coffee break · Foyer",
+      "day": "2027-06-09",
+      "starts": "10:45",
+      "ends": "11:15"
+    },
+    {
+      "label": "Lunch · Foyer and terrace",
+      "day": "2027-06-09",
+      "starts": "12:00",
+      "ends": "13:15"
+    },
+    {
+      "label": "Coffee break · Foyer",
+      "day": "2027-06-09",
+      "starts": "15:00",
+      "ends": "15:30"
+    },
+    {
+      "label": "Coffee break · Foyer",
+      "day": "2027-06-10",
+      "starts": "10:45",
+      "ends": "11:15"
+    },
+    {
+      "label": "Lunch · Foyer and terrace",
+      "day": "2027-06-10",
+      "starts": "12:00",
+      "ends": "13:00"
+    },
+    {
+      "label": "Coffee break · Foyer",
+      "day": "2027-06-10",
+      "starts": "14:45",
+      "ends": "15:15"
+    }
+  ]
+}

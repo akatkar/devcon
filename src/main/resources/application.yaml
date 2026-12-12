@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: devconf
+  docker:
+    compose:
+      lifecycle-management: start-only
+gg:
+  jte:
+    development-mode: true
+    trim-control-structures: true
+
+server:
+  port: 9090
