@@ -11,3 +11,21 @@ gg:
 
 server:
   port: 9090
+
+
+devconf:
+  # The date the app treats as today. VegaCon's call for papers closes on Feb 15, 2027, so
+  # without this the "submit a talk" demo stops working after that day. The time of day stays
+  # real. Remove this line to use the real date.
+  today: 2026-10-01
+  cfp:
+    max-submissions-per-speaker: 3
+    closing-soon-days: 7
+  # Rooms in schedule column order
+  rooms:
+    - name: Main Hall
+      seats: 1200
+    - name: Cuyahoga
+      seats: 400
+    - name: Erie
+      seats: 250

@@ -1,0 +1,6 @@
+# Activate with: ./mvnw spring-boot:run -Dspring-boot.run.profiles=performance
+# Overrides just this setting; application.yaml still supplies everything else.
+spring:
+  datasource:
+    # Boot 4.1: borrow a pooled connection when the first SQL statement needs it.
+    connection-fetch: lazy
