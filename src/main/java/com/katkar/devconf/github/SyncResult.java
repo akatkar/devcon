@@ -18,7 +18,8 @@ public record SyncResult(Mode mode, int speakers, int updated, int retried, int 
 
 	public enum Mode {
 
-		ONE_AT_A_TIME("One at a time");
+		ONE_AT_A_TIME("One at a time"),
+		VIRTUAL_THREADS("Virtual threads");
 
 		private final String label;
 

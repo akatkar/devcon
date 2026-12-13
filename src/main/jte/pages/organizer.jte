@@ -70,6 +70,11 @@
                 <input type="hidden" name="mode" value="ONE_AT_A_TIME">
                 <button class="btn btn-small" type="submit">Refresh one at a time</button>
             </form>
+            <form method="post" action="/organizer/github/refresh">
+                @template.tags.csrf()
+                <input type="hidden" name="mode" value="VIRTUAL_THREADS">
+                <button class="btn btn-dark btn-small" type="submit">Refresh with virtual threads</button>
+            </form>
         </div>
         @if(sync != null)
             <dl class="sync-result" role="status">

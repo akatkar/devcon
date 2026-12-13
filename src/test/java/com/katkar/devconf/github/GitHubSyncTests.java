@@ -56,6 +56,25 @@ class GitHubSyncTests {
 	}
 
 	@Test
+	void virtualThreadsRefreshMuchFasterThanOneAtATime() {
+		fakeGitHub.reset(Duration.ofMillis(100), 0);
+
+		SyncResult oneAtATime = sync.refresh(Mode.ONE_AT_A_TIME);
+		SyncResult virtual = sync.refresh(Mode.VIRTUAL_THREADS);
+
+		assertThat(oneAtATime.speakers()).isEqualTo(onGitHub);
+		assertThat(oneAtATime.failed()).isZero();
+		assertThat(oneAtATime.peak()).isEqualTo(1);
+		// One 100ms call per speaker, back to back
+		assertThat(oneAtATime.took()).isGreaterThanOrEqualTo(Duration.ofMillis(onGitHub * 100L));
+
+		assertThat(virtual.failed()).isZero();
+		// Many calls at once, but never more than @ConcurrencyLimit allows
+		assertThat(virtual.peak()).isBetween(2, 10);
+		assertThat(virtual.took()).isLessThan(oneAtATime.took().dividedBy(2));
+	}
+
+	@Test
 	void aFailedCallIsRetried() {
 		// Every 2nd request fails. One at a time, that's each speaker after the first.
 		fakeGitHub.reset(Duration.ofMillis(10), 2);
@@ -73,7 +92,7 @@ class GitHubSyncTests {
 				"An old bio", maren.githubUsername(), maren.avatarUrl()));
 		fakeGitHub.reset(Duration.ofMillis(10), 0);
 
-		SyncResult result = sync.refresh(Mode.ONE_AT_A_TIME);
+		SyncResult result = sync.refresh(Mode.VIRTUAL_THREADS);
 
 		assertThat(result.updated()).isEqualTo(1);
 		assertThat(speakers.findByGithubUsername("maren-albrecht").orElseThrow()).isEqualTo(maren);
@@ -85,7 +104,7 @@ class GitHubSyncTests {
 
 		assertThat(mvc.post()
 			.uri("/organizer/github/refresh")
-			.param("mode", "ONE_AT_A_TIME")
+			.param("mode", "VIRTUAL_THREADS")
 			.with(user("dvega").roles("ORGANIZER"))
 			.with(csrf())).hasStatus3xxRedirection().hasRedirectedUrl("/organizer").flash().containsKey("sync");
 	}
@@ -94,7 +113,7 @@ class GitHubSyncTests {
 	void speakersCantRunARefresh() {
 		assertThat(mvc.post()
 			.uri("/organizer/github/refresh")
-			.param("mode", "ONE_AT_A_TIME")
+			.param("mode", "VIRTUAL_THREADS")
 			.with(user("lenak").roles("SPEAKER"))
 			.with(csrf())).hasStatus(403);
 	}

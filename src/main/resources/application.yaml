@@ -15,6 +15,10 @@ spring:
           X-GitHub-Api-Version: 2022-11-28
         read-timeout: 5s
 
+  threads:
+    virtual:
+      enabled: true
+
 gg:
   jte:
     development-mode: true

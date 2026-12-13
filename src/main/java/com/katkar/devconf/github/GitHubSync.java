@@ -11,8 +11,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
  * Refreshes every speaker's name, company, bio, and avatar from GitHub, one speaker at a time.
@@ -31,6 +35,15 @@ public class GitHubSync {
 		long start = System.nanoTime();
 		List<Outcome> outcomes = switch (mode) {
 			case ONE_AT_A_TIME -> onGitHub.stream().map(s -> refresh(s, stats)).toList();
+			case VIRTUAL_THREADS -> {
+				List<Future<Outcome>> futures;
+				// One new virtual thread per speaker. Closing the executor waits for them all.
+				try(ExecutorService es = Executors.newVirtualThreadPerTaskExecutor()) {
+					futures = onGitHub.stream().map(s -> es.submit(() -> refresh(s, stats))).toList();
+				}
+				yield futures.stream().map(Future::resultNow).toList();
+			}
+
 		};
 		Duration took = Duration.ofNanos(System.nanoTime() - start);
 		return new SyncResult(mode, onGitHub.size(), count(outcomes, Outcome.UPDATED), stats.calls() - onGitHub.size(),
