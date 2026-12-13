@@ -4,6 +4,17 @@ spring:
   docker:
     compose:
       lifecycle-management: start-only
+
+  http:
+    serviceclient:
+      # The GitHub HTTP interface (GitHubConfig) gets a RestClient built from these settings
+      github:
+        # The fake GitHub inside this app. Point it at https://api.github.com for the real one.
+        base-url: http://localhost:${server.port:8080}/fake-github
+        default-header:
+          X-GitHub-Api-Version: 2022-11-28
+        read-timeout: 5s
+
 gg:
   jte:
     development-mode: true
@@ -29,3 +40,7 @@ devconf:
       seats: 400
     - name: Erie
       seats: 250
+  # The fake GitHub answers slowly, and fails every 5th request with a 503
+  fake-github:
+    latency: 500ms
+    fail-every: 5

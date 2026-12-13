@@ -1,3 +1,9 @@
+spring:
+  http:
+    serviceclient:
+      github:
+        base-url: http://localhost:18181/fake-github
+
 gg:
   jte:
     development-mode: true
@@ -15,3 +21,7 @@ devconf:
       seats: 400
     - name: Erie
       seats: 250
+  # The fake GitHub answers slowly, and fails every 5th request with a 503
+  fake-github:
+    latency: 500ms
+    fail-every: 5

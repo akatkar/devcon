@@ -1,6 +1,7 @@
 @import com.katkar.devconf.organizer.OrganizerDashboard
 @param OrganizerDashboard dashboard
 @param String decided = null
+@param com.katkar.devconf.github.SyncResult sync = null
 @template.layout.page(title = "Dashboard · " + dashboard.conference().name(), active = "organizer", content = @`
 <main class="wrap dashboard">
     <div class="form-intro">
@@ -55,6 +56,31 @@
                     </article>
                 @endfor
             </div>
+        @endif
+    </section>
+
+    <section aria-labelledby="github-sync" class="sync">
+        <div class="section-head">
+            <h2 id="github-sync">Refresh speakers from GitHub</h2>
+        </div>
+        <p class="sync-intro">Pull each speaker's name, company, bio, and avatar from GitHub.</p>
+        <div class="review-actions">
+            <form method="post" action="/organizer/github/refresh">
+                @template.tags.csrf()
+                <input type="hidden" name="mode" value="ONE_AT_A_TIME">
+                <button class="btn btn-small" type="submit">Refresh one at a time</button>
+            </form>
+        </div>
+        @if(sync != null)
+            <dl class="sync-result" role="status">
+                <div><dt>Mode</dt><dd>${sync.mode().label()}</dd></div>
+                <div><dt>Took</dt><dd>${sync.tookLabel()}</dd></div>
+                <div><dt>Speakers</dt><dd>${sync.speakers()}</dd></div>
+                <div><dt>Updated</dt><dd>${sync.updated()}</dd></div>
+                <div><dt>Retries</dt><dd>${sync.retried()}</dd></div>
+                <div><dt>Failed</dt><dd>${sync.failed()}</dd></div>
+                <div><dt>Most at once</dt><dd>${sync.peak()}</dd></div>
+            </dl>
         @endif
     </section>
 </main>
