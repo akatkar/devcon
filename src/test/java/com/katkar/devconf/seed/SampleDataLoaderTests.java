@@ -2,6 +2,7 @@ package com.katkar.devconf.seed;
 
 import com.katkar.devconf.TestcontainersConfiguration;
 import com.katkar.devconf.conference.ConferenceRepository;
+import com.katkar.devconf.schedule.CoSpeakerRepository;
 import com.katkar.devconf.schedule.ScheduleBreakRepository;
 import com.katkar.devconf.schedule.SessionRepository;
 import com.katkar.devconf.speaker.SpeakerRepository;
@@ -53,6 +54,9 @@ class SampleDataLoaderTests {
 	@Autowired
 	ScheduleBreakRepository breaks;
 
+	@Autowired
+    CoSpeakerRepository coSpeakers;
+
 	@Test
 	void loadsDevCon2027OnStartup() {
 		var conference = conferences.findFirstByOrderByStartsOnDesc().orElseThrow();
@@ -64,7 +68,7 @@ class SampleDataLoaderTests {
 		assertThat(sessions.count()).isEqualTo(39);
 		assertThat(breaks.count()).isEqualTo(7);
 		assertThat(speakers.findByGithubUsername("maren-albrecht").orElseThrow().avatarUrl())
-			.isEqualTo("/images/speakers/maren-albrecht.jpg");
+				.isEqualTo("/images/speakers/maren-albrecht.jpg");
 
 		// The opening keynote is at 9:00 AM in Berlin (CEST).
 		assertThat(sessions.findAll()).anySatisfy(s -> {
@@ -84,15 +88,15 @@ class SampleDataLoaderTests {
 	void aTalkWithoutATitleFailsValidationBeforeAnythingIsSaved(@TempDir Path dir) throws Exception {
 		emptyDatabase();
 		String json = new ClassPathResource("data/devconf-2027.json").getContentAsString(StandardCharsets.UTF_8)
-			.replaceFirst("\"title\": \"What's actually new in Spring Boot 4\"", "\"title\": \"\"");
+				.replaceFirst("\"title\": \"What's actually new in Spring Boot 4\"", "\"title\": \"\"");
 		Path file = Files.writeString(dir.resolve("devconf-2027.json"), json);
 		var loader = new SampleDataLoader(jsonMapper, validator, new FileSystemResource(file), conferences, speakers,
-				submissions, sessions, breaks);
+				submissions, sessions, breaks, coSpeakers);
 
 		assertThatExceptionOfType(ConstraintViolationException.class).isThrownBy(loader::run)
-			.withMessageContaining("devconf-2027.json has problems")
-			.satisfies(ex -> assertThat(ex.getConstraintViolations())
-				.anySatisfy(v -> assertThat(v.getPropertyPath().toString()).endsWith("title")));
+				.withMessageContaining("devconf-2027.json has problems")
+				.satisfies(ex -> assertThat(ex.getConstraintViolations())
+						.anySatisfy(v -> assertThat(v.getPropertyPath().toString()).endsWith("title")));
 		assertThat(conferences.count()).isZero();
 	}
 
@@ -115,14 +119,14 @@ class SampleDataLoaderTests {
 		conferences.deleteAll();
 
 		String json = new ClassPathResource("data/devconf-2027.json").getContentAsString(StandardCharsets.UTF_8)
-			.replaceFirst("\"speaker\": \"jonas-devries\"", "\"speaker\": \"jonas-devris\"");
+				.replaceFirst("\"speaker\": \"jonas-devries\"", "\"speaker\": \"jonas-devris\"");
 		Path file = Files.writeString(dir.resolve("devconf-2027.json"), json);
 		var typo = new SampleDataLoader(jsonMapper, validator, new FileSystemResource(file), conferences, speakers, submissions,
-				sessions, breaks);
+				sessions, breaks, coSpeakers);
 
 		assertThatIllegalStateException().isThrownBy(typo::run)
-			.withMessage("Talk \"What's actually new in Spring Boot 4\" names speaker "
-					+ "\"jonas-devris\", but devconf-2027.json has no speaker with that GitHub username");
+				.withMessage("Talk \"What's actually new in Spring Boot 4\" names speaker "
+						+ "\"jonas-devris\", but devconf-2027.json has no speaker with that GitHub username");
 	}
 
 }

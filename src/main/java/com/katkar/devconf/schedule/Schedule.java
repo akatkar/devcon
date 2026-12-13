@@ -103,7 +103,8 @@ class Schedule {
 
 	private static Card card(ScheduledTalk talk) {
 		var s = talk.submission();
-		return new Card(s.requireId(), s.title(), talk.speaker().name(), s.track(), s.format(), s.level(), talk.session().room());
+		return new Card(s.requireId(), s.title(), talk.speakerNames(), s.track(), s.format(), s.level(),
+				talk.session().room());
 	}
 
 	/** The main rooms first, in order, then any room that only shows up in the data. */

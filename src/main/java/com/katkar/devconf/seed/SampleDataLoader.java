@@ -2,10 +2,7 @@ package com.katkar.devconf.seed;
 
 import com.katkar.devconf.conference.Conference;
 import com.katkar.devconf.conference.ConferenceRepository;
-import com.katkar.devconf.schedule.ScheduleBreak;
-import com.katkar.devconf.schedule.ScheduleBreakRepository;
-import com.katkar.devconf.schedule.Session;
-import com.katkar.devconf.schedule.SessionRepository;
+import com.katkar.devconf.schedule.*;
 import com.katkar.devconf.speaker.Speaker;
 import com.katkar.devconf.speaker.SpeakerRepository;
 import com.katkar.devconf.submission.Submission;
@@ -13,8 +10,6 @@ import com.katkar.devconf.submission.SubmissionRepository;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.Resource;
@@ -35,24 +30,19 @@ import java.util.Map;
 class SampleDataLoader implements CommandLineRunner {
 
 	private final JsonMapper jsonMapper;
-
 	private final Validator validator;
-
 	private final Resource file;
-
 	private final ConferenceRepository conferences;
-
 	private final SpeakerRepository speakers;
-
 	private final SubmissionRepository submissions;
-
 	private final SessionRepository sessions;
-
 	private final ScheduleBreakRepository breaks;
+	private final CoSpeakerRepository coSpeakers;
 
-	SampleDataLoader(JsonMapper jsonMapper, Validator validator, @Value("classpath:data/devconf-2027.json") Resource file,
-					 ConferenceRepository conferences, SpeakerRepository speakers, SubmissionRepository submissions,
-					 SessionRepository sessions, ScheduleBreakRepository breaks) {
+	SampleDataLoader(JsonMapper jsonMapper, Validator validator,
+			@Value("classpath:data/devconf-2027.json") Resource file, ConferenceRepository conferences,
+			SpeakerRepository speakers, SubmissionRepository submissions, SessionRepository sessions,
+			ScheduleBreakRepository breaks, CoSpeakerRepository coSpeakers) {
 		this.jsonMapper = jsonMapper;
 		this.validator = validator;
 		this.file = file;
@@ -61,6 +51,7 @@ class SampleDataLoader implements CommandLineRunner {
 		this.submissions = submissions;
 		this.sessions = sessions;
 		this.breaks = breaks;
+		this.coSpeakers = coSpeakers;
 	}
 
 	@Override
@@ -102,6 +93,20 @@ class SampleDataLoader implements CommandLineRunner {
 			}
 			Submission submission = submissions.save(new Submission(null, conference.requireId(), speaker.requireId(), t.title(),
 					t.description(), t.level(), t.format(), t.track(), t.status(), instant(t.submittedAt(), zone)));
+
+			// A co-speaker presents with the talk's owner
+			var additional = t.coSpeakers();
+			if (additional != null) {
+				for (String username : additional.stream().distinct().toList()) {
+					Speaker coSpeaker = byUsername.get(username);
+					if (coSpeaker == null) {
+						throw new IllegalStateException("Unknown co-speaker \"" + username + "\" on talk \"" + t.title() + "\"");
+					}
+					if (!coSpeaker.requireId().equals(speaker.requireId())) {
+						coSpeakers.save(new CoSpeaker(null, submission.requireId(), coSpeaker.requireId()));
+					}
+				}
+			}
 
 			// Accepted talks have a room and a time slot
 			var slot = t.session();

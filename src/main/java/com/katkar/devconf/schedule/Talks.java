@@ -37,7 +37,7 @@ public class Talks {
 				.map(t -> new AlsoNow(t.submission().requireId(), t.submission().title(), t.speaker().name(),
 						t.submission().track(), t.session().room()))
 				.toList();
-			return new TalkDetail(conference.requireId(), talk.submission(), talk.speaker(),
+			return new TalkDetail(conference.requireId(), talk.submission(), talk.speakers(),
 					Times.day(session.startsAt(), zone), Times.range(session.startsAt(), session.endsAt(), zone),
 					session.startsAt().atZone(zone).toLocalDate().toString(), ISO.format(session.startsAt().atZone(zone)),
 					session.room(), seats(session.room()), alsoNow);
@@ -52,8 +52,17 @@ public class Talks {
 				.orElse(null);
 	}
 
-	public record TalkDetail(Long conferenceId, Submission submission, Speaker speaker, String day, String time,
+	public record TalkDetail(Long conferenceId, Submission submission, List<Speaker> speakers, String day, String time,
 			String date, String startsAt, String room, @Nullable String seats, List<AlsoNow> alsoNow) {
+
+		public TalkDetail {
+			speakers = List.copyOf(speakers);
+		}
+
+		public Speaker speaker() {
+			return speakers.getFirst();
+		}
+
 	}
 
 	/** Another talk that starts at the same time, in a different room. */

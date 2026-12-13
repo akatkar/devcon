@@ -16,6 +16,14 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
+/**
+ * The shape of {@code data/devconf-2027.json}. Jackson 3 maps the file straight onto
+ * these records, including the dates, times, and enums.
+ * <p>
+ * Times are local to the conference, the way a person would write them: "09:00" on
+ * "2027-06-09" in {@code America/New_York}. The {@code Json} suffix keeps these apart
+ * from the entities with the same names, like {@code Conference} and {@code Speaker}.
+ */
 record SampleData(@NotNull @Valid ConferenceJson conference, @NotEmpty List<@Valid SpeakerJson> speakers,
                   @NotEmpty List<@Valid TalkJson> talks, List<@Valid BreakJson> breaks) {
 
@@ -32,7 +40,8 @@ record SampleData(@NotNull @Valid ConferenceJson conference, @NotEmpty List<@Val
     /** A submission. It has a session once it's on the schedule. */
     record TalkJson(@NotBlank String speaker, @NotBlank String title, @NotBlank String description,
                     @NotNull Level level, @NotNull Format format, @NotNull Track track, @NotNull Status status,
-                    @NotNull LocalDateTime submittedAt, @Nullable @Valid SlotJson session) {
+                    @NotNull LocalDateTime submittedAt, @Nullable @Valid SlotJson session,
+                    @Nullable List<@NotBlank String> coSpeakers) {
     }
 
     record BreakJson(@NotBlank String label, @NotNull LocalDate day, @NotNull LocalTime starts,

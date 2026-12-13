@@ -21,14 +21,13 @@ import java.util.stream.Collectors;
 public class Lineup {
 
 	private final Program program;
-
 	private final SpeakerRepository speakers;
 
 	public List<SpeakerCard> speakers(Conference conference) {
 		Map<Long, SpeakerCard> cards = new LinkedHashMap<>();
 		program.talks(conference).stream()
 			.sorted(Comparator.comparing((ScheduledTalk t) -> t.submission().format() != Format.KEYNOTE))
-			.forEach(t -> cards.putIfAbsent(t.speaker().requireId(), new SpeakerCard(t.speaker(), t.submission().track())));
+			.forEach(t -> t.speakers().forEach(s -> cards.putIfAbsent(s.requireId(), new SpeakerCard(s, t.submission().track()))));
 		return List.copyOf(cards.values());
 	}
 
@@ -51,7 +50,7 @@ public class Lineup {
 	public Optional<SpeakerProfile> speaker(Conference conference, Long speakerId) {
 		ZoneId zone = conference.zone();
 		List<ScheduledTalk> talks = program.talks(conference).stream()
-			.filter(t -> t.speaker().requireId().equals(speakerId))
+			.filter(t -> t.speakers().stream().anyMatch(s -> s.requireId().equals(speakerId)))
 			.toList();
 		if (talks.isEmpty()) {
 			return Optional.empty();
@@ -62,7 +61,7 @@ public class Lineup {
 					Times.range(session.startsAt(), session.endsAt(), zone), session.room(),
 					session.startsAt().atZone(zone).toLocalDate().toString());
 		}).toList();
-		return Optional.of(new SpeakerProfile(talks.getFirst().speaker(), conference.name(), scheduled));
+		return Optional.of(new SpeakerProfile(talks.getFirst().speakers().stream().filter(s -> s.requireId().equals(speakerId)).findFirst().orElseThrow(), conference.name(), scheduled));
 	}
 
 	public record SpeakerCard(Speaker speaker, Track track) {

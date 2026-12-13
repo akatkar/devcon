@@ -13,6 +13,16 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
+/**
+ * Secure by default: every request needs a login, except what's opened up here.
+ * <p>
+ * Three kinds of users:
+ * <ul>
+ * <li>{@code SPEAKER}: submits talks to the call for papers</li>
+ * <li>{@code ATTENDEE}: needs an account to get a ticket</li>
+ * <li>{@code ORGANIZER}: runs the conference</li>
+ * </ul>
+ */
 @Configuration
 public class SecurityConfig {
 
@@ -23,7 +33,7 @@ public class SecurityConfig {
                         .requestMatchers("/css/**", "/images/**", "/favicon.svg", "/error", "/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/schedule", "/speakers", "/speakers/*", "/talks/*").permitAll()
                         // The schedule API, for the mobile app
-                        .requestMatchers(HttpMethod.GET, "/api/schedule").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/schedule", "/api/*/schedule", "/api/versions").permitAll()
                         // Stands in for api.github.com, which anyone can call
                         .requestMatchers(HttpMethod.GET, "/fake-github/**").permitAll()
                         // Everything else needs the right role

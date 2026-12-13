@@ -130,6 +130,25 @@ public class DevConWebTests {
     }
 
     @Test
+    void keynoteListsBothPresentersAndAppearsOnBothProfiles() {
+        Long keynote = talk("Fundamentals of Software Engineering in the age of AI");
+        Long dan = speakers.findByGithubUsername("danvega").orElseThrow().id();
+        assertThat(mvc.get().uri("/talks/{id}", keynote)).hasStatusOk().bodyText()
+                .contains("Nate Schutta", "Dan Vega", "href=\"/speakers/" + nate + "\"", "href=\"/speakers/" + dan + "\"");
+        assertThat(mvc.get().uri("/speakers/{id}", dan)).hasStatusOk().bodyText()
+                .contains("Dan Vega", "@danvega", "href=\"/talks/" + keynote + "\"");
+        assertThat(mvc.get().uri("/schedule")).hasStatusOk().bodyText()
+                .contains("Nate Schutta &amp; Dan Vega");
+        String byTitle = "$.sessions[?(@.title == 'Fundamentals of Software Engineering in the age of AI')]";
+        assertThat(mvc.get().uri("/api/v2/schedule")).hasStatusOk().bodyJson()
+                .extractingPath(byTitle + ".speakers[*].name")
+                .asArray().containsExactly("Nate Schutta", "Dan Vega");
+        assertThat(mvc.get().uri("/api/v1/schedule")).hasStatusOk().bodyJson()
+                .extractingPath(byTitle + ".speaker")
+                .asArray().containsExactly("Nate Schutta");
+    }
+
+    @Test
     void speakerPageShowsBioAndScheduledTalks() {
         assertThat(mvc.get().uri("/speakers/{id}", nate)).hasStatusOk()
                 .bodyText()

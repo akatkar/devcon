@@ -15,7 +15,7 @@
             <h1 class="talk-title">${s.title()}</h1>
             <p class="talk-description">${s.description()}</p>
 
-            !{var speaker = talk.speaker();}
+            @for(var speaker : talk.speakers())
             <a class="talk-speaker" href="/speakers/${speaker.id()}">
                 @template.tags.avatar(speaker = speaker)
                 <span class="talk-speaker-copy">
@@ -26,6 +26,7 @@
                     @endif
                 </span>
             </a>
+            @endfor
         </article>
 
         <aside class="aside">
