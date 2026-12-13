@@ -1,4 +1,4 @@
-package com.katkar.devconf.tickets;
+package com.katkar.devconf.ticket;
 
 import com.katkar.devconf.security.CurrentRequest;
 import org.springframework.stereotype.Controller;

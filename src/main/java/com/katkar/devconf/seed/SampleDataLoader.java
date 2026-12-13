@@ -93,24 +93,25 @@ class SampleDataLoader implements CommandLineRunner {
 		}
 
 		for (SampleData.TalkJson t : data.talks()) {
-			// A typo in the file gets a clear message, not a NullPointerException.
+			// Map.get returns null for a username that isn't in the file. NullAway won't
+			// compile a call on that result, so a typo gets a clear message instead of an NPE.
 			Speaker speaker = byUsername.get(t.speaker());
 			if (speaker == null) {
 				throw new IllegalStateException("Talk \"%s\" names speaker \"%s\", but %s has no speaker with that GitHub username"
 						.formatted(t.title(), t.speaker(), file.getFilename()));
 			}
-			Submission submission = submissions.save(new Submission(null, conference.id(), speaker.id(), t.title(),
+			Submission submission = submissions.save(new Submission(null, conference.requireId(), speaker.requireId(), t.title(),
 					t.description(), t.level(), t.format(), t.track(), t.status(), instant(t.submittedAt(), zone)));
 
 			// Accepted talks have a room and a time slot
 			var slot = t.session();
 			if (slot != null) {
-				sessions.save(new Session(null, conference.id(), submission.id(), slot.room(),
+				sessions.save(new Session(null, conference.requireId(), submission.requireId(), slot.room(),
 						instant(slot.day(), slot.starts(), zone), instant(slot.day(), slot.ends(), zone)));
 			}
 		}
 
-		data.breaks().forEach(b -> breaks.save(new ScheduleBreak(null, conference.id(), b.label(),
+		data.breaks().forEach(b -> breaks.save(new ScheduleBreak(null, conference.requireId(), b.label(),
 				instant(b.day(), b.starts(), zone), instant(b.day(), b.ends(), zone))));
 
 		log.info("Loaded {} with {} speakers and {} talks from {}", conference.name(), data.speakers().size(),
@@ -124,5 +125,4 @@ class SampleDataLoader implements CommandLineRunner {
 	private static Instant instant(LocalDate day, LocalTime time, ZoneId zone) {
 		return instant(day.atTime(time), zone);
 	}
-
 }

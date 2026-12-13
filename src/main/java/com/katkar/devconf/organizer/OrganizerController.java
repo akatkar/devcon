@@ -1,5 +1,6 @@
 package com.katkar.devconf.organizer;
 
+import com.katkar.devconf.DevconfProperties;
 import com.katkar.devconf.conference.CfpBadge;
 import com.katkar.devconf.conference.CfpRules;
 import com.katkar.devconf.conference.Conference;
@@ -8,6 +9,7 @@ import com.katkar.devconf.speaker.SpeakerRepository;
 import com.katkar.devconf.submission.Status;
 import com.katkar.devconf.submission.Submission;
 import com.katkar.devconf.submission.SubmissionRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -27,6 +29,7 @@ import java.util.Locale;
  * ORGANIZER role.
  */
 @Controller
+@RequiredArgsConstructor
 class OrganizerController {
 
 	private static final DateTimeFormatter SUBMITTED_ON = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US);
@@ -37,20 +40,14 @@ class OrganizerController {
 
 	private final SpeakerRepository speakers;
 
-	private final Clock clock;
+	private final DevconfProperties properties;
 
-	OrganizerController(Conferences conferences, SubmissionRepository submissions, SpeakerRepository speakers,
-			Clock clock) {
-		this.conferences = conferences;
-		this.submissions = submissions;
-		this.speakers = speakers;
-		this.clock = clock;
-	}
+	private final Clock clock;
 
 	@GetMapping("/organizer")
 	String dashboard(Model model) {
 		Conference conference = conferences.current();
-		Long id = conference.id();
+		Long id = conference.requireId();
 		List<OrganizerDashboard.Count> counts = List.of(
 				count(id, Status.SUBMITTED, "Need a decision"), count(id, Status.ACCEPTED, "Accepted"),
 				count(id, Status.REJECTED, "Rejected"), count(id, Status.WITHDRAWN, "Withdrawn"));
@@ -62,7 +59,7 @@ class OrganizerController {
 					SUBMITTED_ON.format(s.submittedAt().atZone(conference.zone()))))
 			.toList();
 		model.addAttribute("dashboard", new OrganizerDashboard(conference,
-				CfpBadge.withTime(conference, clock.instant(), CfpRules.CLOSING_SOON_DAYS), counts, toDecide));
+				CfpBadge.withTime(conference, clock.instant(), properties.cfp().closingSoonDays()), counts, toDecide));
 		return "pages/organizer";
 	}
 

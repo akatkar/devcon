@@ -2,6 +2,7 @@ package com.katkar.devconf;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
+import org.jspecify.annotations.Nullable;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
@@ -21,7 +22,7 @@ import java.util.Locale;
 @Validated
 @ConfigurationProperties("devconf")
 public record DevconfProperties(@NotNull @Valid Cfp cfp, @NotEmpty List<@Valid Room> rooms,
-								LocalDate today) {
+								@Nullable LocalDate today) {
 
 	/**
 	 * @param maxSubmissionsPerSpeaker maximum number of talks a speaker can submit; at least 1

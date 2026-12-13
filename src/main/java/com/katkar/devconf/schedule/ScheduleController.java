@@ -5,6 +5,7 @@ import com.katkar.devconf.submission.Format;
 import com.katkar.devconf.submission.Track;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,9 +22,9 @@ class ScheduleController {
 	private final Schedule schedule;
 
 	@GetMapping("/schedule")
-	String schedule(@RequestParam(required = false) LocalDate day,
-                    @RequestParam(required = false) Track track,
-                    @RequestParam(required = false) Format format, Model model) {
+	String schedule(@RequestParam(required = false) @Nullable LocalDate day,
+                    @RequestParam(required = false) @Nullable Track track,
+                    @RequestParam(required = false) @Nullable Format format, Model model) {
 		log.atInfo().log("ScheduleController.schedule(day={}, track={}, format={})", day, track, format);
 		model.addAttribute("schedule", schedule.day(conferences.current(), day, track, format));
 		return "pages/schedule";

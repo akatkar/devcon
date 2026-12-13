@@ -1,5 +1,6 @@
 package com.katkar.devconf;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
@@ -30,7 +31,7 @@ public class DevconfApplication {
 	 * forward) by whole days so the app starts on that date. The time of day stays real and
 	 * the clock keeps ticking. Without the setting, it's the real clock.
 	 */
-	static Clock demoClock(Clock real, LocalDate today) {
+	static Clock demoClock(Clock real, @Nullable LocalDate today) {
 		if (today == null) {
 			return real;
 		}

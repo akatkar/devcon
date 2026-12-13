@@ -4,6 +4,7 @@ import com.katkar.devconf.conference.Cfp;
 import com.katkar.devconf.conference.CfpBadge;
 import com.katkar.devconf.conference.Conference;
 import com.katkar.devconf.speaker.Speaker;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -22,7 +23,7 @@ public record CfpPage(
 		String closedAt,
 		String replyBy) {
 
-	public Problem problem(String field) {
+	public @Nullable Problem problem(String field) {
 		return problems.stream()
 				.filter(p -> field.equals(p.field()))
 				.findFirst()

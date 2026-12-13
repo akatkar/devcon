@@ -3,18 +3,21 @@ package com.katkar.devconf.submission;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * What a speaker types into the "Submit a talk" form.
  */
 public record TalkForm(
-		@NotBlank @Size(max = TalkForm.TITLE_MAX) String title,
-		@NotBlank @Size(min = TalkForm.DESCRIPTION_MIN, max = TalkForm.DESCRIPTION_MAX) String description,
-		@NotNull Track track,
-		@NotNull Format format,
-		@NotNull Level level) {
+		@NotBlank @Size(max = TalkForm.TITLE_MAX) @Nullable String title,
+		@NotBlank @Size(min = TalkForm.DESCRIPTION_MIN, max = TalkForm.DESCRIPTION_MAX) @Nullable String description,
+		@NotNull @Nullable Track track,
+		@NotNull @Nullable Format format,
+		@NotNull @Nullable Level level) {
 
 	/** Normalize before Bean Validation, so counts and saved values agree. */
 	public TalkForm {
@@ -32,11 +35,16 @@ public record TalkForm(
 		return new TalkForm("", "", null, Format.TALK, null);
 	}
 
-	/** The talk as a new submission. Call it only after validation passed. */
+	/**
+	 * The talk as a new submission. Call it only after validation passed. Bean Validation
+	 * checked these fields at runtime, and requireNonNull tells the compiler the same thing.
+	 */
 	Submission toSubmission(Long conferenceId, Long speakerId, Instant now) {
-		return new Submission(null, conferenceId, speakerId, title, description, level, format, track,
-				Status.SUBMITTED, now);
+		return new Submission(null, conferenceId, speakerId, requireNonNull(title),
+				requireNonNull(description), requireNonNull(level), requireNonNull(format),
+				requireNonNull(track), Status.SUBMITTED, now);
 	}
+
 
 	public int titleLength() {
 		return title == null ? 0 : title.length();

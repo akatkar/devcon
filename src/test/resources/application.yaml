@@ -2,3 +2,16 @@ gg:
   jte:
     development-mode: true
     use-precompiled-templates: false
+
+devconf:
+  today: 2026-10-01
+  cfp:
+    max-submissions-per-speaker: 3
+    closing-soon-days: 7
+  rooms:
+    - name: Main Hall
+      seats: 1200
+    - name: Cuyahoga
+      seats: 400
+    - name: Erie
+      seats: 250

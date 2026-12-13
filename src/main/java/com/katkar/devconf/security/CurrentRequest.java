@@ -1,5 +1,6 @@
 package com.katkar.devconf.security;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -17,7 +18,7 @@ public final class CurrentRequest {
 	}
 
 	/** The logged-in username, or null for an anonymous visitor. */
-	public static String username() {
+	public static @Nullable String username() {
 		var authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (authentication == null || authentication instanceof AnonymousAuthenticationToken
 				|| !authentication.isAuthenticated()) {
@@ -35,14 +36,14 @@ public final class CurrentRequest {
 	}
 
 	/** The logged-in user for the nav, or null for an anonymous visitor. */
-	public static CurrentUser user() {
+	public static @Nullable CurrentUser user() {
 		RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
 		return attributes == null ? null
 				: (CurrentUser) attributes.getAttribute(CurrentUserInterceptor.ATTRIBUTE, RequestAttributes.SCOPE_REQUEST);
 	}
 
 	/** The CSRF token Spring Security expects on every POST. */
-	public static CsrfToken csrf() {
+	public static @Nullable CsrfToken csrf() {
 		RequestAttributes attributes = RequestContextHolder.getRequestAttributes();
 		return attributes == null ? null
 				: (CsrfToken) attributes.getAttribute(CsrfToken.class.getName(), RequestAttributes.SCOPE_REQUEST);

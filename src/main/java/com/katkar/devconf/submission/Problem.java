@@ -1,5 +1,7 @@
 package com.katkar.devconf.submission;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.Map;
 
 /**
@@ -11,6 +13,6 @@ import java.util.Map;
  * @param detail the message under the field
  * @param facts extra numbers, such as the minimum and actual length
  */
-public record Problem(String field, String code, String summary, String detail, Map<String, Object> facts) {
+public record Problem(@Nullable String field, String code, String summary, String detail, Map<String, Object> facts) {
 
 }

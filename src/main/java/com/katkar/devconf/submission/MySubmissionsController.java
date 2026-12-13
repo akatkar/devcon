@@ -29,7 +29,7 @@ class MySubmissionsController {
 		Speaker me = signedIn.get();
 		model.addAttribute("conference", conference);
 		model.addAttribute("me", me);
-		model.addAttribute("submissions", submissions.findByConferenceIdAndSpeakerIdOrderBySubmittedAtDesc(conference.id(), me.id()));
+		model.addAttribute("submissions", submissions.findByConferenceIdAndSpeakerIdOrderBySubmittedAtDesc(conference.requireId(), me.requireId()));
 		return "pages/my-submissions";
 	}
 
