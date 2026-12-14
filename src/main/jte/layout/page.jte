@@ -48,7 +48,7 @@
 <header class="nav">
     <div class="wrap">
         <a class="brand" href="/" aria-label="DevCon home">
-            <img class="brand-mark" src="/images/brand/vegacon-mark.svg" width="36" height="36" alt="">
+            <img class="brand-mark" src="/images/brand/devcon-mark.svg" width="36" height="36" alt="">
             <span>DevCon</span>
         </a>
         <nav class="nav-links" aria-label="Main">
