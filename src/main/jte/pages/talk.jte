@@ -1,4 +1,4 @@
-@import com.katkar.devconf.schedule.Talks.TalkDetail
+@import com.katkar.devcon.schedule.Talks.TalkDetail
 @param TalkDetail talk
 !{var s = talk.submission();}
 @template.layout.page(title = s.title() + " · DevCon", active = "schedule", content = @`

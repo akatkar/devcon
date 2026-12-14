@@ -1,8 +1,8 @@
-@import com.katkar.devconf.schedule.ScheduleView
-@import com.katkar.devconf.schedule.ScheduleView.Pause
-@import com.katkar.devconf.schedule.ScheduleView.Plenary
-@import com.katkar.devconf.schedule.ScheduleView.Slot
-@import com.katkar.devconf.submission.Track
+@import com.katkar.devcon.schedule.ScheduleView
+@import com.katkar.devcon.schedule.ScheduleView.Pause
+@import com.katkar.devcon.schedule.ScheduleView.Plenary
+@import com.katkar.devcon.schedule.ScheduleView.Slot
+@import com.katkar.devcon.submission.Track
 @param ScheduleView schedule
 @template.layout.page(title = "Schedule · DevCon", active = "schedule", content = @`
 <main class="wrap">

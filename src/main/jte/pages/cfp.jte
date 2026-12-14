@@ -1,7 +1,7 @@
-@import com.katkar.devconf.submission.CfpPage
-@import com.katkar.devconf.submission.Level
-@import com.katkar.devconf.submission.TalkForm
-@import com.katkar.devconf.submission.Track
+@import com.katkar.devcon.submission.CfpPage
+@import com.katkar.devcon.submission.Level
+@import com.katkar.devcon.submission.TalkForm
+@import com.katkar.devcon.submission.Track
 @param CfpPage page
 !{var form = page.form();}
 !{var titleProblem = page.problem("title");}
@@ -115,7 +115,7 @@
             </form>
         @else
             <div class="notice">
-                @if(page.badge().cfp() == com.katkar.devconf.conference.Cfp.CLOSED)
+                @if(page.badge().cfp() == com.katkar.devcon.conference.Cfp.CLOSED)
                     <h2>The call for papers closed on ${page.closedAt()}</h2>
                     <p>New talks can't be submitted. You have ${page.mySubmissions()} ${page.mySubmissions() == 1 ? "submission" : "submissions"}, and you'll hear back by ${page.replyBy()}.</p>
                 @else

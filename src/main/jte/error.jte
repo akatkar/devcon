@@ -5,7 +5,7 @@
     case 404 -> "Page not found";
     default -> error;
 };}
-@template.layout.page(title = title + " · VegaCon", content = @`
+@template.layout.page(title = title + " · DevCon", content = @`
 <main class="wrap">
     <div class="page-head single">
         <div>
@@ -18,7 +18,7 @@
                 @else
                     The server hit a problem (${status}).
                 @endif
-                <a href="/">Back to VegaCon</a>
+                <a href="/">Back to DevCon</a>
             </p>
         </div>
     </div>

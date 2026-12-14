@@ -1,6 +1,6 @@
-@import com.katkar.devconf.conference.Conference
-@import com.katkar.devconf.speaker.Speaker
-@import com.katkar.devconf.submission.Submission
+@import com.katkar.devcon.conference.Conference
+@import com.katkar.devcon.speaker.Speaker
+@import com.katkar.devcon.submission.Submission
 @import java.util.List
 @param Conference conference
 @param Speaker me

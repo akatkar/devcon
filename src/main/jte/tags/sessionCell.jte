@@ -1,4 +1,4 @@
-@import com.katkar.devconf.schedule.ScheduleView.Card
+@import com.katkar.devcon.schedule.ScheduleView.Card
 @param Card card
 <a class="cell track-${card.track().css()}" href="/talks/${card.talkId()}">
     <div class="cell-meta">

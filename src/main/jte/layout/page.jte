@@ -1,4 +1,4 @@
-@import com.katkar.devconf.security.CurrentRequest
+@import com.katkar.devcon.security.CurrentRequest
 @import gg.jte.Content
 @param String title
 @param String active = ""
@@ -36,10 +36,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
-    <link rel="stylesheet" href="/css/vegacon.css">
+    <link rel="stylesheet" href="/css/devcon.css">
     !{var csrf = CurrentRequest.csrf();}
     @if(csrf != null)
-    <%-- For JavaScript that posts, like the Ask VegaCon chat --%>
+    <%-- For JavaScript that posts, like the Ask DevCon chat --%>
         <meta name="_csrf" content="${csrf.getToken()}">
         <meta name="_csrf_header" content="${csrf.getHeaderName()}">
     @endif
@@ -47,9 +47,9 @@
 <body>
 <header class="nav">
     <div class="wrap">
-        <a class="brand" href="/" aria-label="VegaCon home">
+        <a class="brand" href="/" aria-label="DevCon home">
             <img class="brand-mark" src="/images/brand/vegacon-mark.svg" width="36" height="36" alt="">
-            <span>VegaCon</span>
+            <span>DevCon</span>
         </a>
         <nav class="nav-links" aria-label="Main">
             ${links}
@@ -75,10 +75,10 @@ ${content}
 
 <footer class="footer">
     <div class="wrap">
-        <span>VegaCon 2027 · Lakeside Hall, Cleveland, OH</span>
+        <span>DevCon 2027 · Lakeside Hall, Cleveland, OH</span>
     </div>
 </footer>
 @template.tags.ask()
-<script src="/js/ask-vegacon.js" defer></script>
+<script src="/js/ask-devcon.js" defer></script>>
 </body>
 </html>

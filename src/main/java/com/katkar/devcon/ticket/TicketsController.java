@@ -1,0 +1,21 @@
+package com.katkar.devcon.ticket;
+
+import com.katkar.devcon.security.CurrentRequest;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+/**
+ * DevCon is fictional, so "Get a ticket" leads here: an attendee (logged in with the
+ * ATTENDEE role) learns there's no real event, and where to learn the Spring behind it.
+ */
+@Controller
+class TicketsController {
+
+	@GetMapping("/tickets")
+	String tickets(Model model) {
+		model.addAttribute("username", CurrentRequest.username());
+		return "pages/tickets";
+	}
+
+}

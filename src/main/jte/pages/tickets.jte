@@ -1,5 +1,5 @@
 @param String username = null
-@template.layout.page(title = "Tickets · VegaCon", content = @`
+@template.layout.page(title = "Tickets · DevCon", content = @`
 <main class="wrap form-page">
     <div class="form-main">
         <div class="form-intro">
@@ -7,7 +7,7 @@
             <h1>There's no ticket to buy</h1>
             <p class="lede">
                 @if(username != null)Thanks for stopping by, ${username}. @endif
-                VegaCon 2027 isn't a real event. It's the demo app for the Spring Boot 4 Crash Course,
+                DevCon 2027 isn't a real event. It's the demo app for the Spring Boot 4 Crash Course,
                 built one feature at a time on camera. The speakers, talks, sponsors, and prices are all made up.
             </p>
         </div>
@@ -15,7 +15,7 @@
         <div class="next-steps">
             <a class="next-step" href="https://www.youtube.com/@danvega">
                 <strong>Watch the course</strong>
-                <span>See VegaCon built from start.spring.io to a secured app, one Spring Boot 4 feature at a time.</span>
+                <span>See DevCon built from start.spring.io to a secured app, one Spring Boot 4 feature at a time.</span>
             </a>
             <a class="next-step" href="https://github.com/danvega/vegacon">
                 <strong>Get the code</strong>
@@ -42,8 +42,8 @@
 
     <aside class="aside">
         <div class="rules">
-            <h2>About VegaCon</h2>
-            <p>VegaCon 2027 is a fictional Spring and Java conference in Cleveland, OH.</p>
+            <h2>About DevCon</h2>
+            <p>DevCon 2027 is a fictional Spring and Java conference in Cleveland, OH.</p>
             <p>It's built by <a href="https://www.danvega.dev">Dan Vega</a> for the Spring Boot 4 Crash Course.</p>
             <p><a href="/">Back to the conference</a></p>
         </div>

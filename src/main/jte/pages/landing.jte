@@ -1,5 +1,5 @@
-@import com.katkar.devconf.conference.Conference
-@import com.katkar.devconf.home.TrackSummary
+@import com.katkar.devcon.conference.Conference
+@import com.katkar.devcon.home.TrackSummary
 @import java.util.List
 @param Conference conference
 @param List<TrackSummary> tracks

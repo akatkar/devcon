@@ -1,5 +1,5 @@
 @param boolean failed
-@template.layout.page(title = "Log in · VegaCon", active = "login", content = @`
+@template.layout.page(title = "Log in · DevCon", active = "login", content = @`
 <main class="wrap form-page">
     <div class="form-main">
         <div class="form-intro">
@@ -35,7 +35,7 @@
     <aside class="aside">
         <div class="rules demo-logins">
             <h2>Demo logins</h2>
-            <p>VegaCon is a demo, so these accounts are open to everyone.</p>
+            <p>DevCon is a demo, so these accounts are open to everyone.</p>
             <dl>
                 <div><dt>Speaker</dt><dd><code>lenak</code> / <code>lenak</code></dd><dd class="what">Submit talks to the call for papers</dd></div>
                 <div><dt>Attendee</dt><dd><code>jordan</code> / <code>jordan</code></dd><dd class="what">Get a ticket</dd></div>

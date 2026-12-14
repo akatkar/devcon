@@ -1,7 +1,7 @@
-@import com.katkar.devconf.organizer.OrganizerDashboard
+@import com.katkar.devcon.organizer.OrganizerDashboard
 @param OrganizerDashboard dashboard
 @param String decided = null
-@param com.katkar.devconf.github.SyncResult sync = null
+@param com.katkar.devcon.github.SyncResult sync = null
 @template.layout.page(title = "Dashboard · " + dashboard.conference().name(), active = "organizer", content = @`
 <main class="wrap dashboard">
     <div class="form-intro">

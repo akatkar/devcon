@@ -1,4 +1,4 @@
-@import com.katkar.devconf.schedule.Lineup.SpeakerCard
+@import com.katkar.devcon.schedule.Lineup.SpeakerCard
 @param SpeakerCard card
 <a class="speaker" href="/speakers/${card.speaker().id()}">
     @template.tags.avatar(speaker = card.speaker())

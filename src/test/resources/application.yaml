@@ -12,7 +12,7 @@ gg:
     development-mode: true
     use-precompiled-templates: false
 
-devconf:
+devcon:
   today: 2026-10-01
   cfp:
     max-submissions-per-speaker: 3

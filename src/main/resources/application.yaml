@@ -1,6 +1,6 @@
 spring:
   application:
-    name: devconf
+    name: devcon
   docker:
     compose:
       lifecycle-management: start-only
@@ -19,7 +19,7 @@ spring:
       enabled: true
   ai:
     openai:
-      # Ask VegaCon needs a key. Without one the app still starts, and the chat says it isn't set up.
+      # Ask DevCon needs a key. Without one the app still starts, and the chat says it isn't set up.
       api-key: ${OPENAI_API_KEY:missing}
       chat:
         model: gpt-6-luna
@@ -54,7 +54,7 @@ server:
   port: 9090
 
 
-devconf:
+devcon:
   # The date the app treats as today. VegaCon's call for papers closes on Feb 15, 2027, so
   # without this the "submit a talk" demo stops working after that day. The time of day stays
   # real. Remove this line to use the real date.

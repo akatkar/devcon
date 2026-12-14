@@ -1,4 +1,4 @@
-@import com.katkar.devconf.schedule.Lineup.SpeakerProfile
+@import com.katkar.devcon.schedule.Lineup.SpeakerProfile
 @param SpeakerProfile profile
 !{var speaker = profile.speaker();}
 @template.layout.page(title = speaker.name() + " · DevCon", active = "speakers", content = @`
