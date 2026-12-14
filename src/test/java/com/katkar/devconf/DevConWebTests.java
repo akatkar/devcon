@@ -5,6 +5,8 @@ import com.katkar.devconf.conference.ConferenceRepository;
 import com.katkar.devconf.speaker.Speaker;
 import com.katkar.devconf.speaker.SpeakerRepository;
 import com.katkar.devconf.submission.SubmissionRepository;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,6 +64,9 @@ public class DevConWebTests {
 
     @Autowired
     SubmissionRepository submissions;
+
+    @Autowired
+    MeterRegistry meters;
 
     Long conferenceId;
 
@@ -204,13 +209,24 @@ public class DevConWebTests {
     }
 
     @Test
+    void newTalksShowUpInTheMetrics() {
+        double counted = submissionsCounted("java", "talk");
+        double pending = meters.get("vegacon.submissions.pending").gauge().value();
+        assertThat(submit("Records all the way down", LONG_ENOUGH, "JAVA", "TALK")).hasStatus3xxRedirection();
+        assertThat(submissionsCounted("java", "talk")).isEqualTo(counted + 1);
+        assertThat(meters.get("vegacon.submissions.pending").gauge().value()).isEqualTo(pending + 1);
+    }
+
+    @Test
     void shortDescriptionIsRejected() {
         long before = mine();
+        double counted = submissionsCounted("java", "talk");
         String description = "We replaced 60 JPA entities with records and sealed interfaces. This talk shows what got simpler and what didn't.";
         assertThat(submit("Records all the way down", description, "JAVA", "TALK")).hasStatus(HttpStatus.BAD_REQUEST)
                 .bodyText()
                 .contains("Fix 1 problem before you submit", "Description is too short (" + description.length() + " of 280 characters)");
         assertThat(mine()).isEqualTo(before);
+        assertThat(submissionsCounted("java", "talk")).isEqualTo(counted);
     }
 
     @Test
@@ -284,6 +300,12 @@ public class DevConWebTests {
     /** Lena, the demo speaker. Her login, lenak, links to her speaker profile. */
     private static RequestPostProcessor lena() {
         return user("lenak").roles("SPEAKER");
+    }
+
+    /** The vegacon.submissions counter for one track and format. It doesn't exist until the first one. */
+    private double submissionsCounted(String track, String format) {
+        Counter counter = meters.find("vegacon.submissions").tag("track", track).tag("format", format).counter();
+        return counter == null ? 0 : counter.count();
     }
 
     private long mine() {

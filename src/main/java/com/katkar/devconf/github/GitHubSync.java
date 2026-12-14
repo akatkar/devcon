@@ -6,12 +6,10 @@ import com.katkar.devconf.speaker.SpeakerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import io.micrometer.context.ContextExecutorService;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.ExecutorService;
@@ -38,8 +36,10 @@ public class GitHubSync {
 			case VIRTUAL_THREADS -> {
 				List<Future<Outcome>> futures;
 				// One new virtual thread per speaker. Closing the executor waits for them all.
-				try(ExecutorService es = Executors.newVirtualThreadPerTaskExecutor()) {
-					futures = onGitHub.stream().map(s -> es.submit(() -> refresh(s, stats))).toList();
+				// A new thread starts without the current trace. The wrapper carries it over,
+				// so every GitHub call lands in this request's trace.
+				try (ExecutorService executor = ContextExecutorService.wrap(Executors.newVirtualThreadPerTaskExecutor())) {
+					futures = onGitHub.stream().map(s -> executor.submit(() -> refresh(s, stats))).toList();
 				}
 				yield futures.stream().map(Future::resultNow).toList();
 			}

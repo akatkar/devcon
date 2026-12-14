@@ -1,9 +1,11 @@
 package com.katkar.devconf.submission;
 
+import com.katkar.devconf.DevconfProperties;
 import com.katkar.devconf.conference.*;
 import com.katkar.devconf.speaker.SignedInSpeaker;
 import com.katkar.devconf.speaker.Speaker;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
@@ -19,6 +21,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @Controller
+@RequiredArgsConstructor
 class CfpController {
 
 	private static final DateTimeFormatter CLOSED_AT = DateTimeFormatter.ofPattern("MMM d, yyyy 'at' h:mm a z", Locale.US);
@@ -28,19 +31,11 @@ class CfpController {
 	private static final DateTimeFormatter WORKSHOP_DAY = DateTimeFormatter.ofPattern("EEE, MMMM d", Locale.US);
 
 	private final Conferences conferences;
-
 	private final SignedInSpeaker signedIn;
-
 	private final SubmissionRepository submissions;
-
+	private final DevconfProperties properties;
 	private final Clock clock;
-
-	CfpController(Conferences conferences, SignedInSpeaker signedIn, SubmissionRepository submissions, Clock clock) {
-		this.conferences = conferences;
-		this.signedIn = signedIn;
-		this.submissions = submissions;
-		this.clock = clock;
-	}
+	private final SubmissionMetrics metrics;
 
 	@GetMapping("/cfp")
 	ModelAndView form() {
@@ -60,7 +55,7 @@ class CfpController {
 
 		List<Problem> problems = problems(result, form);
 		long mine = submissions.countByConferenceIdAndSpeakerIdAndStatusNot(conference.requireId(), me.requireId(), Status.WITHDRAWN);
-		int max = CfpRules.MAX_SUBMISSIONS_PER_SPEAKER;
+		int max = properties.cfp().maxSubmissionsPerSpeaker();
 		if (problems.isEmpty() && mine >= max) {
 			problems.add(new Problem(null, "LIMIT_REACHED",
 					"You already have " + mine + " submissions for " + conference.name(),
@@ -71,6 +66,7 @@ class CfpController {
 		}
 
 		Submission saved = submissions.save(form.toSubmission(conference.requireId(), me.requireId(), now));
+		metrics.submitted(saved);
 		redirect.addFlashAttribute("submitted", saved.title());
 		return new ModelAndView("redirect:/my/submissions");
 	}
@@ -83,10 +79,10 @@ class CfpController {
 			.map(f -> new CfpPage.FormatOption(f, f == Format.WORKSHOP
 					? "Full day on " + WORKSHOP_DAY.format(conference.startsOn()) + ", 30 seats" : f.blurb()))
 			.toList();
-		var page = new CfpPage(conference, CfpBadge.withTime(conference, now, CfpRules.CLOSING_SOON_DAYS), me, form,
+		var page = new CfpPage(conference, CfpBadge.withTime(conference, now, properties.cfp().closingSoonDays()), me, form,
 				problems, formats,
 				submissions.countByConferenceIdAndSpeakerIdAndStatusNot(conference.requireId(), me.requireId(), Status.WITHDRAWN),
-				CfpRules.MAX_SUBMISSIONS_PER_SPEAKER,
+				properties.cfp().maxSubmissionsPerSpeaker(),
 				CLOSED_AT.format(conference.cfpClosesAt().atZone(conference.zone())),
 				DAY.format(conference.cfpClosesAt().atZone(conference.zone()).toLocalDate().plusWeeks(4)));
 		return new ModelAndView("pages/cfp", Map.of("page", page), status);

@@ -35,6 +35,15 @@ spring:
         transcription: none
       moderation: none
 
+management:
+  tracing:
+    sampling:
+      # Boot keeps 1 trace in 10 by default. For a demo, keep them all.
+      probability: 1.0
+  observations:
+    enable:
+      # Spring Security adds a span for each of its filters. Leave those out so the app's own spans stand out.
+      spring.security: false
 
 gg:
   jte:
