@@ -17,6 +17,24 @@ spring:
   threads:
     virtual:
       enabled: true
+  ai:
+    openai:
+      # Ask VegaCon needs a key. Without one the app still starts, and the chat says it isn't set up.
+      api-key: ${OPENAI_API_KEY:missing}
+      chat:
+        model: gpt-6-luna
+        # gpt-6-luna can't mix reasoning with tool calls on /v1/chat/completions, the only
+        # OpenAI API Spring AI 2.0 uses. Turn reasoning off so the tools work.
+        reasoning-effort: none
+    model:
+      # The OpenAI starter turns on six models. We only chat, so turn the rest off.
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
 
 gg:
   jte:
@@ -43,6 +61,10 @@ devconf:
       seats: 400
     - name: Erie
       seats: 250
+  # Every chat answer is a paid model call, and anyone can ask. These cap the cost.
+  ask:
+    per-visitor-per-hour: 5
+    per-day: 50
   # The fake GitHub answers slowly, and fails every 5th request with a 503
   fake-github:
     latency: 500ms

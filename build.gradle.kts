@@ -10,7 +10,7 @@ version = "0.0.1-SNAPSHOT"
 extra["jteVersion"] = "3.2.4"
 extra["errorproneVersion"] = "2.50.0"
 extra["nullawayVersion"] = "0.14.1"
-extra["springAiVersion"] = "2.0.2"
+extra["springAiVersion"] = "2.1.0"
 extra["opentelemetryLogbackAppenderVersion"] = "2.34.0-alpha"
 
 java {
@@ -25,7 +25,7 @@ repositories {
 
 dependencyManagement {
 	imports {
-//		mavenBom("org.springframework.ai:spring-ai-bom:${property("springAiVersion")}")
+		mavenBom("org.springframework.ai:spring-ai-bom:${property("springAiVersion")}")
 	}
 }
 
@@ -35,7 +35,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
-//	implementation("org.springframework.ai:spring-ai-starter-model-openai")
+	implementation("org.springframework.ai:spring-ai-starter-model-openai")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 //	implementation("org.springframework.boot:spring-boot-starter-opentelemetry")
 //	implementation("io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:${property("opentelemetryLogbackAppenderVersion")}")

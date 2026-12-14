@@ -30,10 +30,13 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http) {
         http.authorizeHttpRequests(requests -> requests
                         // The public site: anyone can read it
-                        .requestMatchers("/css/**", "/images/**", "/favicon.svg", "/error", "/login").permitAll()
+                        .requestMatchers("/css/**", "/js/**","/images/**", "/favicon.svg", "/error", "/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/schedule", "/speakers", "/speakers/*", "/talks/*").permitAll()
                         // The schedule API, for the mobile app
                         .requestMatchers(HttpMethod.GET, "/api/schedule", "/api/*/schedule", "/api/versions").permitAll()
+                        // Ask VegaCon, the chat on every page. Anyone can ask, with a CSRF token.
+                        .requestMatchers(HttpMethod.POST, "/ask").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/ask").permitAll()
                         // Stands in for api.github.com, which anyone can call
                         .requestMatchers(HttpMethod.GET, "/fake-github/**").permitAll()
                         // Everything else needs the right role

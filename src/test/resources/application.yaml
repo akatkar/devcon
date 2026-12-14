@@ -1,4 +1,7 @@
 spring:
+  ai:
+    openai:
+      api-key: test-key
   http:
     serviceclient:
       github:
@@ -21,6 +24,9 @@ devconf:
       seats: 400
     - name: Erie
       seats: 250
+  ask:
+    per-visitor-per-hour: 5
+    per-day: 50
   # The fake GitHub answers slowly, and fails every 5th request with a 503
   fake-github:
     latency: 500ms
