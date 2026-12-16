@@ -39,3 +39,4 @@ out/
 ### jte ###
 # Templates compiled on the fly in development mode
 jte-classes/
+.env

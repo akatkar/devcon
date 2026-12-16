@@ -10,6 +10,15 @@ The application brings together conference management, speaker submissions, even
 
 ---
 
+## 🔀 Alternative Authorization Implementation
+
+Interested in exploring fine-grained authorization with **SpiceDB**?
+
+Check out the [feature/spicedb-authorization](../../tree/feature/spicedb-authorization) branch for an alternative implementation using **SpiceDB** and Relationship-Based Access Control (ReBAC), alongside Spring Security authentication.
+
+This branch is maintained separately from the main branch and will not be merged into it.
+
+---
 ## 🎓 Course & Inspiration
 
 This project was originally inspired by the following resources:
