@@ -1,0 +1,3 @@
+{
+  "schema": "definition user {}\n\ndefinition role {\n  relation member: user\n}\n\ndefinition route {\n  relation home: user:*\n  relation public: user:*\n  relation authenticated: user:*\n  relation speaker: role#member\n  relation organizer: role#member\n  relation attendee: role#member\n\n  permission access = home + public + authenticated + speaker + organizer + attendee\n}\n"
+}

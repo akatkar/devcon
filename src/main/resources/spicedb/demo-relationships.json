@@ -1,0 +1,183 @@
+{
+  "updates": [
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "role",
+          "objectId": "organizer"
+        },
+        "relation": "member",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "dvega"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "role",
+          "objectId": "speaker"
+        },
+        "relation": "member",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "lenak"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "role",
+          "objectId": "speaker"
+        },
+        "relation": "member",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "dvega"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "role",
+          "objectId": "attendee"
+        },
+        "relation": "member",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "jordan"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "role",
+          "objectId": "attendee"
+        },
+        "relation": "member",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "dvega"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "route",
+          "objectId": "public"
+        },
+        "relation": "public",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "*"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "route",
+          "objectId": "authenticated"
+        },
+        "relation": "authenticated",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "*"
+          }
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "route",
+          "objectId": "speaker"
+        },
+        "relation": "speaker",
+        "subject": {
+          "object": {
+            "objectType": "role",
+            "objectId": "speaker"
+          },
+          "optionalRelation": "member"
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "route",
+          "objectId": "organizer"
+        },
+        "relation": "organizer",
+        "subject": {
+          "object": {
+            "objectType": "role",
+            "objectId": "organizer"
+          },
+          "optionalRelation": "member"
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "route",
+          "objectId": "attendee"
+        },
+        "relation": "attendee",
+        "subject": {
+          "object": {
+            "objectType": "role",
+            "objectId": "attendee"
+          },
+          "optionalRelation": "member"
+        }
+      }
+    },
+    {
+      "operation": "OPERATION_TOUCH",
+      "relationship": {
+        "resource": {
+          "objectType": "route",
+          "objectId": "home"
+        },
+        "relation": "home",
+        "subject": {
+          "object": {
+            "objectType": "user",
+            "objectId": "*"
+          }
+        }
+      }
+    }
+  ]
+}

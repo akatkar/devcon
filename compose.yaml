@@ -11,6 +11,24 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql
 
+  spicedb:
+    image: authzed/spicedb:v1.57.0
+    command:
+      - serve
+      - --grpc-preshared-key
+      - ${SPICEDB_TOKEN:?Set SPICEDB_TOKEN in your environment}
+      - --http-enabled
+      - --skip-release-check
+      - --datastore-engine
+      - memory
+      - --grpc-addr
+      - 0.0.0.0:50051
+      - --http-addr
+      - 0.0.0.0:8443
+    ports:
+      - "50051:50051"
+      - "8443:8443"
+
   # Grafana, plus a backend for each signal: Tempo (traces), Loki (logs), and Prometheus
   # (metrics), all in one container. Boot's Docker Compose support finds the OTLP ports,
   # so the app needs no endpoint settings. Open Grafana at http://localhost:3000.

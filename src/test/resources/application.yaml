@@ -31,3 +31,7 @@ devcon:
   fake-github:
     latency: 500ms
     fail-every: 5
+  spicedb:
+    endpoint: http://localhost:8443
+    token: test-token
+    timeout: 1s

@@ -10,6 +10,18 @@ The application brings together conference management, speaker submissions, even
 
 ---
 
+## 🔐 SpiceDB Authorization (This Branch)
+
+This branch extends the original Spring Security implementation with **SpiceDB** for fine-grained, relationship-based access control (ReBAC).
+
+- **Spring Security** remains responsible for authentication, login sessions, and security context management.
+- **SpiceDB** handles fine-grained authorization decisions based on relationships between users and application resources.
+- Authorization is modeled through relationships rather than relying exclusively on static application roles.
+
+The original Spring Security-only implementation is preserved in the [`main` branch](../../tree/main).
+
+---
+
 ## 🎓 Course & Inspiration
 
 This project was originally inspired by the following resources:
@@ -19,6 +31,7 @@ This project was originally inspired by the following resources:
 - 🚀 [Spring Initializr](https://start.spring.io)
 - 📖 [Spring Boot Documentation](https://docs.spring.io/spring-boot)
 - 🤖 [Spring AI Documentation](https://docs.spring.io/spring-ai/reference/)
+- 🔐 [SpiceDB Documentation](https://authzed.com/docs)
 
 > **Note:** This repository has been customized and rebranded as DevCon. Its implementation and behavior may differ from the original course and upstream repository.
 
@@ -35,9 +48,10 @@ DevCon combines several modern Spring ecosystem capabilities:
 - Personal dashboard for signed-in speakers to manage submissions.
 - Organizer dashboard for accepting or rejecting talk proposals.
 
-### 🔐 Security
+### 🔐 Security & Authorization
 - Spring Security form-based authentication.
-- Role-based authorization for different application users.
+- SpiceDB-powered fine-grained, relationship-based authorization (ReBAC).
+- Relationship-based access control for application resources.
 - Demo users with different application roles.
 - CSRF protection.
 - Protected application routes and organizer tools.
@@ -74,7 +88,8 @@ DevCon combines several modern Spring ecosystem capabilities:
 | Framework | Spring Boot 4.0 |
 | Build | Gradle Kotlin DSL |
 | Web | Spring MVC, JTE |
-| Security | Spring Security |
+| Security & Authentication | Spring Security |
+| Authorization | SpiceDB |
 | Database | PostgreSQL |
 | Persistence | Spring Data JDBC |
 | Database Migrations | Flyway |
@@ -101,13 +116,23 @@ The Gradle wrapper is included, so a separate Gradle installation is not require
 
 ### 1️⃣ Start Infrastructure
 
-Start PostgreSQL and Grafana LGTM:
+Start PostgreSQL, Grafana LGTM, and SpiceDB:
 
 ```bash
-docker compose up -d postgres grafana-lgtm
+docker compose up -d postgres grafana-lgtm spicedb
 ```
 
-### 2️⃣ Run DevCon
+### 2️⃣ Initialize SpiceDB
+
+Initialize the SpiceDB schema and development relationships:
+
+```bash
+./scripts/init-spicedb.sh
+```
+
+> 💡 The local SpiceDB instance uses an in-memory datastore. Its schema and relationships are not persisted when the container is recreated, so the initialization script needs to be run again when necessary.
+
+### 3️⃣ Run DevCon
 
 Start the Spring Boot application:
 
@@ -119,7 +144,7 @@ The application is available at:
 
 🌐 **http://localhost:9090**
 
-> 💡 The application can also start Docker Compose services through Spring Boot when they are not already running.
+> 💡 The application can also start Docker Compose services through Spring Boot when they are not already running. Make sure SpiceDB has been initialized before using features that require its authorization decisions.
 
 ---
 
@@ -173,6 +198,8 @@ The following services are available during local development:
 |---|---|---|
 | 🎤 DevCon | [localhost:9090](http://localhost:9090) | Conference application |
 | 🐘 PostgreSQL | `localhost:5432` | Application database |
+| 🔐 SpiceDB HTTP | `localhost:8443` | Authorization API |
+| 🔐 SpiceDB gRPC | `localhost:50051` | Authorization API |
 | 📊 Grafana LGTM | [localhost:3000](http://localhost:3000) | Observability dashboard |
 
 ---
@@ -187,7 +214,10 @@ The project covers:
 - Docker Compose and containerized infrastructure
 - Spring Data JDBC and Flyway database migrations
 - Jackson 3 and JTE templating
-- Spring Security authentication and role-based authorization
+- Spring Security authentication
+- SpiceDB and Relationship-Based Access Control (ReBAC)
+- SpiceDB schema and relationship modeling
+- Fine-grained authorization in Spring applications
 - Jakarta Bean Validation
 - Testcontainers and integration testing
 - Typed configuration and lazy JDBC connections

@@ -2,7 +2,6 @@ package com.katkar.devcon.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchy;
 import org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -12,6 +11,7 @@ import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * Secure by default: every request needs a login, except what's opened up here.
@@ -27,25 +27,19 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) {
-        http.authorizeHttpRequests(requests -> requests
-                        // The public site: anyone can read it
-                        .requestMatchers("/css/**", "/js/**","/images/**", "/favicon.svg", "/error", "/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/", "/schedule", "/speakers", "/speakers/*", "/talks/*").permitAll()
-                        // The schedule API, for the mobile app
-                        .requestMatchers(HttpMethod.GET, "/api/schedule", "/api/*/schedule", "/api/versions").permitAll()
-                        // Ask DevCon, the chat on every page. Anyone can ask, with a CSRF token.
-                        .requestMatchers(HttpMethod.POST, "/ask").permitAll()
-                        .requestMatchers(HttpMethod.DELETE, "/ask").permitAll()
-                        // Stands in for api.github.com, which anyone can call
-                        .requestMatchers(HttpMethod.GET, "/fake-github/**").permitAll()
-                        // Everything else needs the right role
-                        .requestMatchers("/cfp", "/cfp/**", "/my/**").hasRole("SPEAKER")
-                        .requestMatchers("/organizer/**").hasRole("ORGANIZER")
-                        .requestMatchers("/tickets/**").hasRole("ATTENDEE")
-                        .anyRequest().authenticated())
+    SecurityFilterChain securityFilterChain(HttpSecurity http, SpiceDbRequestAuthorizationManager authorization) {
+        http.authorizeHttpRequests(requests -> requests.anyRequest().access(authorization))
                 // Our own login page, in the DevCon theme, instead of Spring's default one
-                .formLogin(form -> form.loginPage("/login").successHandler(new OrganizerLandsOnDashboard()).permitAll())
+                .formLogin(form -> form.loginPage("/login")
+                        .successHandler(new OrganizerLandsOnDashboard())
+                        .failureHandler((request, response, exception) -> {
+                            HttpSession session = request.getSession(false);
+                            if (session != null) {
+                                session.invalidate();
+                            }
+                            response.sendRedirect("/login?error");
+                        })
+                        .permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/"));
         return http.build();
     }
